@@ -1,0 +1,47 @@
+# Critère 1 — Information du public
+# Source commune (héritée par chaque indicateur de ce fichier) :
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"   # arrêté du 6 juin 2019
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026 (voir transition-rnq-2026.md)"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 1
+    criterion_id: 1
+    title: "Diffusion d'une information accessible, détaillée et vérifiable sur les prestations : prérequis, objectifs, durée, modalités et délais d'accès, tarifs, contacts, méthodes mobilisées, modalités d'évaluation, accessibilité aux personnes handicapées (résumé fidèle)"
+    objective: "Permettre au public de comprendre l'offre et d'y accéder en connaissance de cause"
+    applies_to: [AFC, CBC, VAE, CFA]
+    exceptions: []
+    expected_outcome: "Chaque prestation commercialisée dispose d'une information publique complète et à jour sur l'ensemble des items exigés — quel que soit le support (site, catalogue, fiche, devis)"
+    evidence_examples: ["site web / pages formation", "catalogue", "fiches programme", "plaquettes", "fiches EDOF le cas échéant"]
+    common_gaps: ["mention accessibilité handicap absente", "délais d'accès non indiqués", "tarifs absents ou 'sur demande' sans précision", "informations divergentes entre site et fiche EDOF"]
+    audit_questions: ["Montrez-moi où un candidat trouve les prérequis et délais d'accès de cette formation", "Comment garantissez-vous la mise à jour de ces informations ?"]
+    nc_risk: "NC fréquente en audit initial (item manquant sur un support)"
+    corrective_actions: ["compléter les items manquants sur tous les supports", "check-list de publication + revue périodique"]
+
+  - indicator_id: 2
+    criterion_id: 1
+    title: "Diffusion d'indicateurs de résultats adaptés à la nature des prestations et des publics (résumé fidèle)"
+    objective: "Rendre publics des résultats mesurés et vérifiables (satisfaction, réussite, insertion… selon la prestation)"
+    applies_to: [AFC, CBC, VAE, CFA]
+    exceptions: ["Nouvel entrant : présentation du processus de calcul prévu (à confirmer dans le guide de lecture en vigueur)"]
+    expected_outcome: "Indicateurs pertinents, calculés sur des données réelles, actualisés, avec période et méthode identifiables"
+    evidence_examples: ["taux de satisfaction publié avec période et effectif", "taux de réussite/présentation", "méthode de calcul documentée"]
+    common_gaps: ["chiffres publiés sans période ni base de calcul", "indicateurs non actualisés", "chiffres invérifiables (aucune donnée source)"]
+    audit_questions: ["D'où vient ce taux de 95 % ? Montrez-moi la base de calcul", "À quelle fréquence actualisez-vous ces indicateurs ?"]
+    nc_risk: "NC si chiffres invérifiables — risque d'image « fausse conformité »"
+    corrective_actions: ["recalculer depuis les questionnaires réels", "publier période + effectif", "procédure d'actualisation"]
+
+  - indicator_id: 3
+    criterion_id: 1
+    title: "Pour les prestations certifiantes : information sur les taux d'obtention, la validation par blocs, les équivalences, passerelles, suites de parcours et débouchés (résumé fidèle)"
+    objective: "Transparence spécifique aux certifications professionnelles"
+    applies_to: [AFC, VAE, CFA]
+    exceptions: ["Non applicable aux prestations non certifiantes", "Nouvel entrant : à confirmer dans le guide de lecture"]
+    expected_outcome: "Pour chaque certification préparée : taux d'obtention réel, possibilités de blocs, équivalences/passerelles/débouchés conformes à la fiche RNCP/RS"
+    evidence_examples: ["page formation citant la fiche France compétences", "taux d'obtention avec source", "lien vers la fiche RNCP/RS"]
+    common_gaps: ["débouchés inventés au-delà de la fiche RNCP", "taux d'obtention absent ou invérifiable", "numéro RNCP erroné ou échu"]
+    audit_questions: ["Montrez-moi la fiche RNCP et la concordance avec vos supports", "Comment calculez-vous le taux d'obtention ?"]
+    nc_risk: "NC + risque EDOF (déréférencement si information trompeuse)"
+    corrective_actions: ["aligner les supports sur la fiche France compétences vérifiée", "mettre en place le suivi des présentés/reçus"]

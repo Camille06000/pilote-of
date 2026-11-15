@@ -1,0 +1,23 @@
+# Schéma Non-conformité — traitement d'un écart d'audit
+non_conformite:
+  id: ""
+  audit_source: ""              # initial / surveillance / renouvellement + date + certificateur
+  indicateur: ""
+  type: ""                      # mineure / majeure (selon qualification du certificateur — ne pas requalifier)
+  formulation_exacte: ""        # copier la formulation EXACTE de l'auditeur, sans reformulation
+  constat: ""                   # les faits
+  cause_racine: ""              # analyse (5 pourquoi, etc.)
+  correction_immediate: ""      # traitement du cas d'espèce
+  action_corrective: ""         # suppression de la cause racine
+  prevention: ""                # extension aux situations similaires
+  preuves_existantes: []        # ce qui existe DÉJÀ — jamais fabriqué rétroactivement
+  preuves_nouvelles: []         # nouvelles pièces, datées de leur vraie date de création
+  reponse_certificateur: ""     # projet de réponse
+  plan_action:
+    - action: ""
+      responsable: ""
+      echeance: ""
+      preuve_attendue: ""
+      statut: ""                # à faire / en cours / réalisé
+  statut_ecart: ""              # "réponse transmise", "en attente de décision du certificateur" — JAMAIS "levé" (seul le certificateur statue)
+  echeance_reponse: ""          # délai fixé par le certificateur — à vérifier dans le courrier d'audit, jamais supposé

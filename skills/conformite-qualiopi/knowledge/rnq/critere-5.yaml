@@ -1,0 +1,31 @@
+# Critère 5 — Compétences des personnels
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 21
+    criterion_id: 5
+    title: "Détermination, mobilisation et évaluation des compétences des intervenants, adaptées aux prestations (résumé fidèle)"
+    objective: "Le bon intervenant, aux compétences démontrées, sur la bonne prestation"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Dossier par intervenant (CV, diplômes, expérience) + adéquation compétences/prestation + évaluation périodique"
+    evidence_examples: ["dossiers formateurs complets", "grille de qualification", "évaluations des formateurs (retours stagiaires, observations)"]
+    common_gaps: ["CV absents ou périmés", "aucune évaluation des intervenants", "sous-traitants hors du dispositif"]
+    audit_questions: ["Montrez le dossier de l'intervenant de cette session et comment vous l'évaluez"]
+    nc_risk: "NC fréquente"
+    corrective_actions: ["compléter les dossiers", "mettre en place l'évaluation annuelle (skill audit-formateur)"]
+  - indicator_id: 22
+    criterion_id: 5
+    title: "Entretien et développement des compétences des salariés, adaptés aux prestations délivrées (résumé fidèle)"
+    objective: "Professionnalisation continue de l'équipe"
+    applies_to: [AFC, CBC, VAE, CFA]
+    exceptions: ["Nouvel entrant / structure sans salarié : attendus adaptés — vérifier guide de lecture (un indépendant sans salarié démontre sa propre professionnalisation)"]
+    expected_outcome: "Plan/actions de développement des compétences réalisés et tracés (formations suivies, participation à des communautés, supervision…)"
+    evidence_examples: ["attestations de formation de l'équipe", "plan de développement des compétences", "veille pédagogique appliquée"]
+    common_gaps: ["aucune action de professionnalisation depuis la certification"]
+    audit_questions: ["Qu'avez-vous suivi comme professionnalisation cette année ? Preuves ?"]
+    nc_risk: "moyenne — souvent relevée en surveillance"
+    corrective_actions: ["planifier au moins une action réelle/an et conserver les attestations"]

@@ -1,0 +1,18 @@
+{
+  "nom": "[À COMPLÉTER]",
+  "nda": "[À COMPLÉTER]",
+  "siret": "[À COMPLÉTER]",
+  "cats": ["AFC"],
+  "cert": false,
+  "alt": false,
+  "fest": false,
+  "st": false,
+  "certificateur": "",
+  "typeAudit": "de surveillance",
+  "dateAudit": "",
+  "finCertificat": "",
+  "dateBPF": "",
+  "domaines": [
+    { "nom": "Exemple : restauration", "sources": ["https://www.akto.fr/"] }
+  ]
+}

@@ -1,0 +1,38 @@
+# Schéma Profil OF — fichier de configuration persistant (profil-of.yaml dans le dossier de travail)
+# Toute valeur inconnue reste "[À COMPLÉTER]" — ne jamais inventer.
+profil_of:
+  updated_at: ""            # date ISO de dernière mise à jour
+  identite:
+    raison_sociale: ""
+    nom_commercial: ""
+    forme_juridique: ""     # SAS, SARL, EI, association...
+    siren: ""               # 9 chiffres — ne jamais inventer
+    siret: ""               # 14 chiffres — ne jamais inventer
+    nda: ""                 # numéro de déclaration d'activité — ne vaut ni agrément ni label qualité
+    nda_region: ""          # DREETS d'enregistrement
+    adresse: ""
+    representant_legal: ""
+    contact_administratif: ""
+    site_web: ""
+  activite:
+    categories_actions: []  # parmi: AFC (actions de formation), CBC (bilan de compétences), VAE, CFA (apprentissage)
+    modalites: []           # presentiel / distanciel / hybride / AFEST
+    publics: []             # salariés, demandeurs d'emploi, particuliers, alternants...
+    domaines: []
+  qualiopi:
+    statut: ""              # non_certifie / en_cours / certifie
+    perimetre: []           # catégories couvertes par le certificat
+    certificateur: ""
+    date_certification: ""
+    date_prochain_audit: "" # surveillance ou renouvellement
+    type_prochain_audit: "" # initial / surveillance / renouvellement
+  financements:
+    financeurs_utilises: [] # OPCO (lesquels), CPF/EDOF, employeurs, autofinancement, FAF, France Travail...
+    cpf_edof: false
+    edof_habilitations: ""  # certifications RNCP/RS portées, habilitations
+  organisation:
+    referent_qualite: ""
+    referent_handicap: ""   # obligatoire pour les CFA ; recommandé sinon (à vérifier selon activité)
+    formateurs_internes: []
+    sous_traitants: []
+    regles_internes: ""     # modèles maison, procédures existantes

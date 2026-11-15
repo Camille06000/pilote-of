@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+skills/conformite-qualiopi/api/.env
+skills/conformite-qualiopi/api/centre.json
+skills/conformite-qualiopi/api/data/

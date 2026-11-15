@@ -1,0 +1,20 @@
+# Schéma Audit — préparation d'audit blanc Qualiopi
+audit:
+  type: ""                  # blanc / initial / surveillance / renouvellement
+  date_prevue: ""
+  certificateur: ""
+  referentiel_applicable: "" # RNQ 32 indicateurs (jusqu'au 31/10/2026) ou RNQ révisé 2026 (dès 01/11/2026) — voir transition-rnq-2026.md
+  perimetre:
+    categories_actions: []
+    sites: []
+    echantillon_dossiers: []
+  lignes:                   # une ligne par indicateur applicable
+    - indicateur: ""
+      exigence: ""          # résumé fidèle de l'attendu
+      preuves_disponibles: []
+      manques: []
+      risque: ""            # faible / moyen / élevé + pourquoi
+      statut: ""            # Conforme / À sécuriser / Manquant / N.A. / À vérifier
+      action: ""
+  plan_action: []           # voir non-conformite.yaml -> plan_action
+  simulation_entretien: []  # questions/réponses fondées UNIQUEMENT sur les pratiques et preuves réelles

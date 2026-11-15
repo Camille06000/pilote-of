@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pilote OF — vidéo explicative</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#f5f7f8;font-family:Inter,system-ui,sans-serif;color:#1b2530}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.h{font-weight:800;letter-spacing:-.02em}
+.mut{color:#5d6b7a}
+.card{background:#fff;border:2px solid #dfe5ea;border-radius:28px}
+.pill{display:inline-block;border-radius:60px;padding:8px 26px;font-weight:650;font-size:30px}
+.ok{background:#e2f4f1;color:#0f766e}.warn{background:#fdf0d9;color:#b45309}.bad{background:#fde8e6;color:#b42318}.info{background:#e3ecfd;color:#1d4ed8}
+.cap{bottom:84px;font-size:46px;font-weight:650}
+.digit{display:inline-block;position:relative;width:.62em;height:1em;overflow:hidden;vertical-align:top}
+.digit span{position:absolute;left:0;right:0;text-align:center}
+</style></head><body>
+
+<!-- 1 : 32 -> 33 -->
+<div class="sc" id="s1">
+  <div class="abs c h" id="num" style="top:210px;font-size:420px;line-height:1"><span>3</span><span class="digit"><span id="d2">2</span><span id="d3" style="color:#0f766e">3</span></span></div>
+  <div class="abs c" id="s1a" style="top:660px;font-size:64px;font-weight:700">indicateurs Qualiopi</div>
+  <div class="abs c mut" id="s1b" style="top:770px;font-size:44px">Depuis le 1<sup>er</sup> novembre 2026, le référentiel a changé.</div>
+</div>
+
+<!-- 2 : trois regards -->
+<div class="sc" id="s2">
+  <div class="abs c h" id="s2t" style="top:110px;font-size:76px">Trois regards. Les mêmes dossiers.</div>
+  <div class="abs card" id="r1" style="left:150px;top:330px;width:500px;height:420px;padding:48px"><div class="pill ok">L'auditeur</div><div style="font-size:50px;font-weight:700;margin-top:34px">vos preuves</div><div class="mut" style="font-size:34px;margin-top:18px">33 indicateurs, pièce par pièce</div></div>
+  <div class="abs card" id="r2" style="left:710px;top:330px;width:500px;height:420px;padding:48px"><div class="pill warn">Le financeur</div><div style="font-size:50px;font-weight:700;margin-top:34px">vos heures</div><div class="mut" style="font-size:34px;margin-top:18px">émargements, accords, factures</div></div>
+  <div class="abs card" id="r3" style="left:1270px;top:330px;width:500px;height:420px;padding:48px"><div class="pill info">Le contrôleur</div><div style="font-size:50px;font-weight:700;margin-top:34px">vos comptes</div><div class="mut" style="font-size:34px;margin-top:18px">TVA, BPF, écritures</div></div>
+  <div class="abs c cap mut" id="s2c">Un écart entre les trois, et c'est une non-conformité.</div>
+</div>
+
+<!-- 3 : Pilote OF -->
+<div class="sc" id="s3">
+  <svg class="abs" id="logo" style="left:810px;top:230px;width:300px;height:300px" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0f766e"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><g id="aig"><path d="M60 22 L74 60 L60 98 L46 60 Z" fill="#fff"/><path d="M60 22 L74 60 L46 60 Z" fill="#fbbf24"/></g><circle cx="60" cy="60" r="6" fill="#0f766e"/></svg>
+  <div class="abs c h" id="s3t" style="top:590px;font-size:130px">Pilote OF</div>
+  <div class="abs c mut" id="s3s" style="top:770px;font-size:50px">Le pilote de conformité de votre centre de formation</div>
+</div>
+
+<!-- 4 : tableau de bord -->
+<div class="sc" id="s4">
+  <div class="abs" style="left:120px;top:70px;width:1680px;height:96px;background:#1b2530;border-radius:24px;color:#fff;font-size:36px;font-weight:700;padding:24px 40px">Tableau de bord Qualiopi <span style="font-weight:400;color:#b9c4cf;font-size:28px;margin-left:18px">référentiel à 33 indicateurs</span></div>
+  <div class="abs card k" style="left:120px;top:200px;width:396px;height:190px;padding:30px 36px"><div class="h" style="font-size:78px"><span id="k1">0</span> %</div><div class="mut" style="font-size:28px">conformes</div></div>
+  <div class="abs card k" style="left:548px;top:200px;width:396px;height:190px;padding:30px 36px"><div class="h" style="font-size:78px;color:#b42318" id="k2">0</div><div class="mut" style="font-size:28px">manquants</div></div>
+  <div class="abs card k" style="left:976px;top:200px;width:396px;height:190px;padding:30px 36px"><div class="h" style="font-size:78px;color:#b45309" id="k3">0</div><div class="mut" style="font-size:28px">à sécuriser</div></div>
+  <div class="abs card k" style="left:1404px;top:200px;width:396px;height:190px;padding:30px 36px"><div class="h" style="font-size:78px">J-<span id="k4">0</span></div><div class="mut" style="font-size:28px">avant l'audit</div></div>
+  <div class="abs card" style="left:120px;top:424px;width:1680px;height:440px;padding:14px 40px" id="rows"></div>
+  <div class="abs c cap" id="s4c">Chaque indicateur, sa preuve, son statut.</div>
+</div>
+
+<!-- 5 : agents -->
+<div class="sc" id="s5">
+  <div class="abs c h" style="top:90px;font-size:84px">Dix agents, un par domaine</div>
+  <div id="grid"></div>
+  <div class="abs c cap mut">Et un agent métier pour chaque domaine que vous enseignez.</div>
+</div>
+
+<!-- 6 : veille -->
+<div class="sc" id="s6">
+  <div class="abs c h" style="top:120px;font-size:84px">Une veille qui sert de preuve</div>
+  <div id="chain"></div>
+  <div class="abs c cap mut">Collecter ne suffit pas : c'est la décision tracée qui compte.</div>
+</div>
+
+<!-- 7 : partout -->
+<div class="sc" id="s7">
+  <div class="abs c mut" style="top:230px;font-size:54px">Fonctionne dans</div>
+  <div id="pills"></div>
+  <div class="abs c cap">Un seul paquet. Les mêmes agents.</div>
+</div>
+
+<!-- 8 : fin -->
+<div class="sc" id="s8">
+  <div class="abs c h" id="s8t" style="top:300px;font-size:150px">Pilote OF</div>
+  <div class="abs c" id="s8a" style="top:520px;font-size:58px;font-weight:650">Rien d'inventé. Chaque règle vérifiée à la source.</div>
+  <div class="abs c mut" id="s8b" style="top:650px;font-size:44px">Aide à préparer l'audit — ne remplace pas le certificateur.</div>
+  <div class="abs c" id="s8c" style="top:790px"><span class="pill ok" style="font-size:44px;padding:16px 48px">Disponible sur GitHub</span></div>
+</div>
+
+<script>
+const DURATION=48; window.DURATION=DURATION;
+const $=i=>document.getElementById(i);
+const sp=(t,w=16)=>t<=0?0:1-(1+w*t)*Math.exp(-w*t);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const fen=(t,a,b)=>sp(t-a,14)*(1-sp(t-(b-.35),22));
+const pos=(el,o,y=0,s=1,x=0)=>{el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const entre=(el,t,t0,dy=60)=>{const p=sp(t-t0);pos(el,p,(1-p)*dy)};
+
+// contenu généré
+const ROWS=[[1,"Information publique sur les prestations","Conforme","ok"],[2,"Indicateurs de résultats publiés","Manquant","bad"],[12,"Prévention des ruptures de parcours","À sécuriser","warn"],[19,"Ressources pédagogiques, suivi à distance","À sécuriser","warn"],[27,"Sous-traitance","Conforme","ok"]];
+$('rows').innerHTML=ROWS.map((r,i)=>`<div style="display:flex;align-items:center;height:82px;border-bottom:${i<4?'2px solid #dfe5ea':'0'};font-size:34px"><b style="width:90px">${r[0]}</b><span style="flex:1">${r[1]}</span><span class="pill info" id="a${i}" style="position:absolute;right:40px">À vérifier</span><span class="pill ${r[3]}" id="b${i}" style="position:absolute;right:40px">${r[2]}</span></div>`).join('');
+const AG=["Qualité","Administratif","Pédagogie","Financement","Comptabilité","Veille","Handicap","Formateurs","SEO / GEO","Métier"];
+$('grid').innerHTML=AG.map((a,i)=>`<div class="abs card" id="g${i}" style="left:${150+(i%5)*330}px;top:${290+Math.floor(i/5)*250}px;width:300px;height:210px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;${i==9?'background:#0f766e;color:#fff;border-color:#0f766e':''}">${a}</div>`).join('');
+const CH=["Source officielle","Impact pour le centre","Décision","Preuve en audit"];
+$('chain').innerHTML=CH.map((c,i)=>`<div class="abs card" id="c${i}" style="left:${110+i*440}px;top:420px;width:380px;height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:42px;font-weight:700;padding:20px;${i==3?'background:#e2f4f1;border-color:#0f766e;color:#0f766e':''}">${c}</div>`+(i<3?`<div class="abs" id="f${i}" style="left:${490+i*440}px;top:522px;width:60px;height:16px;background:#0f766e;border-radius:8px;transform-origin:left"></div>`:'')).join('');
+const PL=["ChatGPT","Claude","Grok","API DeepSeek"];
+$('pills').innerHTML=PL.map((p,i)=>`<div class="abs card" id="p${i}" style="left:${150+i*410}px;top:400px;width:380px;height:200px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:750">${p}</div>`).join('');
+
+const SC=[['s1',0,5],['s2',5,11.5],['s3',11.5,16.5],['s4',16.5,25.5],['s5',25.5,32.5],['s6',32.5,38.5],['s7',38.5,43],['s8',43,99]];
+function seek(t){
+  for(const [id,a,b] of SC){const o=id==='s1'?1-sp(t-(b-.35),22):fen(t,a,b);$(id).style.opacity=o;$(id).style.visibility=o<.002?'hidden':'visible'}
+  // 1
+  let p=sp(t-1.6,10);$('d2').style.transform=`translateY(${-p*110}%)`;$('d3').style.transform=`translateY(${(1-p)*110}%)`;
+  pos($('num'),sp(t-.1,10),0,.9+.1*sp(t-.1,10));entre($('s1a'),t,.5);entre($('s1b'),t,2.4);
+  // 2
+  let u=t-5;entre($('s2t'),u,.2,-40);['r1','r2','r3'].forEach((r,i)=>{const e=sp(u-(1+i*.5)),f=sp(t-10.6-i*.08,20);pos($(r),e*(1-f),(1-e)*120,1-.5*f,(1-i)*560*f)});entre($('s2c'),u,3.4);
+  // 3
+  u=t-11.5;const lp=sp(u-.1,10);pos($('logo'),lp,0,.4+.6*lp);$('aig').setAttribute('transform',`rotate(${(1-sp(u-.3,6))*-140} 60 60)`);entre($('s3t'),u,.8);entre($('s3s'),u,1.5);
+  // 4
+  u=t-16.5;document.querySelectorAll('#s4 .k').forEach((k,i)=>entre(k,u,.4+i*.15,40));
+  const cnt=(v,t0)=>Math.round(v*cl((u-t0)/1.2));$('k1').textContent=cnt(82,1.2);$('k2').textContent=cnt(2,1.4);$('k3').textContent=cnt(3,1.6);$('k4').textContent=cnt(66,1.8);
+  entre($('rows'),u,1,60);ROWS.forEach((r,i)=>{const q=sp(u-(3+i*.7),20);$('a'+i).style.opacity=1-q;pos($('b'+i),q,0,.8+.2*q)});entre($('s4c'),u,2.2);
+  // 5
+  u=t-25.5;AG.forEach((a,i)=>{const q=sp(u-(.6+i*.4),18);pos($('g'+i),q,(1-q)*50,.85+.15*q)});
+  // 6
+  u=t-32.5;CH.forEach((c,i)=>{const q=sp(u-(.6+i*1),16);pos($('c'+i),q,(1-q)*50);if(i<3){const f=$('f'+i);f.style.opacity=sp(u-(1.1+i));f.style.transform=`scaleX(${sp(u-(1.1+i),12)})`}});
+  // 7
+  u=t-38.5;PL.forEach((x,i)=>{const q=sp(u-(.5+i*.5),18);pos($('p'+i),q,(1-q)*60)});
+  // 8
+  u=t-43;entre($('s8t'),u,.2);entre($('s8a'),u,.9);entre($('s8b'),u,1.6);entre($('s8c'),u,2.3);
+}
+window.seek=seek;
+if(!new URLSearchParams(location.search).has('render')){const t0=performance.now();(function f(){seek(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(f)})()}else seek(0);
+</script></body></html>

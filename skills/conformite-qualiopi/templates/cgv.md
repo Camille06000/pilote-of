@@ -1,0 +1,4 @@
+# CONDITIONS GÉNÉRALES DE VENTE (formation professionnelle) — si pertinent
+[RAISON SOCIALE, SIRET, NDA] — version du [DATE RÉELLE]
+1. Objet et champ ; 2. Modalités d'inscription (et parcours EDOF pour le CPF — sans paiement hors plateforme) ; 3. Prix et TVA [régime réel de l'OF — à vérifier] ; 4. Paiement (délais, pénalités B2B légales) ; 5. Annulation/report par le client (échelle de frais : [À COMPLÉTER] — pour CPF : règles CGU EDOF en vigueur prévalent ; pour particuliers : droit de la consommation et rétractation à vérifier) ; 6. Annulation par l'OF (report, remboursement) ; 7. Force majeure ; 8. Propriété intellectuelle des supports ; 9. Données personnelles (politique RGPD, droits) ; 10. Réclamations ([canal] — registre) et médiation de la consommation [obligatoire pour les clients consommateurs — médiateur : À COMPLÉTER] ; 11. Droit applicable.
+COHÉRENCE : les CGV ne doivent jamais contredire convention/contrat signés ni les règles du financeur.

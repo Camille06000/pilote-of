@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord Qualiopi</title>
+<style>
+:root{--ink:#1b2530;--mut:#5d6b7a;--line:#dfe5ea;--bg:#f5f7f8;--card:#fff;--ok:#0f766e;--okbg:#e2f4f1;--warn:#b45309;--warnbg:#fdf0d9;--bad:#b42318;--badbg:#fde8e6;--na:#6b7280;--nabg:#eceff1;--info:#1d4ed8;--infobg:#e3ecfd}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0;font-weight:650}
+header small{color:#b9c4cf;display:block;font-size:12.5px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:#9aa8b5}
+button.pri{background:var(--ok);border-color:var(--ok);color:#fff}
+button.sm{padding:3px 8px;font-size:13px}
+header button{background:transparent;color:#fff;border-color:#4a5866}
+nav{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#fff}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;color:var(--mut)}
+nav button.on{color:var(--ink);border-bottom-color:var(--ok);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.kpi b{font-size:30px;display:block;line-height:1.1}
+.kpi span{color:var(--mut);font-size:13px}
+.bar{height:10px;background:var(--nabg);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+td select{min-width:128px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:60px;resize:vertical}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 3px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.s-Conforme{background:var(--okbg);color:var(--ok)}.s-Asecuriser{background:var(--warnbg);color:var(--warn)}
+.s-Manquant{background:var(--badbg);color:var(--bad)}.s-NA{background:var(--nabg);color:var(--na)}.s-Averifier{background:var(--infobg);color:var(--info)}
+.rev{background:#efe7fb;color:#6d28d9}
+.crit{background:#f0f3f5;font-weight:600}
+ul.alert{list-style:none;margin:0;padding:0}
+ul.alert li{padding:8px 10px;border-left:4px solid var(--warn);background:var(--warnbg);margin-bottom:6px;border-radius:0 8px 8px 0}
+ul.alert li.bad{border-color:var(--bad);background:var(--badbg)}
+ul.alert li.ok{border-color:var(--ok);background:var(--okbg)}
+.checks label{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;color:var(--ink);font-size:14px}
+.checks input{width:auto}
+.note{color:var(--mut);font-size:13px}
+.chat{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;min-height:160px;max-height:440px;overflow:auto;white-space:pre-wrap}
+.chat .q{font-weight:600;margin-top:10px}.chat .a{margin:4px 0 12px}
+@media print{header .tools,nav,button,.noprint{display:none!important}section{display:block!important;page-break-after:always}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="titre">Tableau de bord Qualiopi</h1><small id="sous"></small></div>
+  <div class="tools">
+    <button onclick="exporter()">Exporter</button>
+    <button onclick="document.getElementById('imp').click()">Importer</button>
+    <button onclick="window.print()">Imprimer</button>
+    <input id="imp" type="file" accept=".json" hidden onchange="importer(this)">
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="t-synthese"></section>
+<section id="t-indicateurs"></section>
+<section id="t-actions"></section>
+<section id="t-veille"></section>
+<section id="t-agents"></section>
+<section id="t-centre"></section>
+</main>
+<script>
+const DONNEES_INITIALES = /*DONNEES_INITIALES*/null;
+const CLE='tdb-qualiopi-v1';
+const CRIT={1:"Information du public",2:"Objectifs et adaptation aux publics",3:"Accompagnement et suivi",4:"Moyens pédagogiques et techniques",5:"Qualification des personnels",6:"Environnement professionnel",7:"Appréciations et amélioration"};
+const T=['AFC','CBC','VAE','CFA'];
+// n, critère, intitulé court, catégories, condition, révision 2026, note
+const IND=[
+[1,1,"Information publique complète sur les prestations",T,null,'mod',"Ajout rapporté : type de reconnaissance, modalités pédagogiques, modes de financement."],
+[2,1,"Indicateurs de résultats publiés",T,null,'mod',"La méthode de calcul doit être publiée."],
+[3,1,"Informations propres aux certifications",['AFC','VAE','CFA'],'cert','mod',"Taux d'obtention, blocs, équivalences, passerelles, débouchés."],
+[4,2,"Analyse du besoin du bénéficiaire",T,null,null,""],
+[5,2,"Objectifs opérationnels et évaluables",T,null,null,""],
+[6,2,"Contenus et modalités adaptés",T,null,null,""],
+[7,2,"Adéquation aux exigences de la certification",['AFC','VAE','CFA'],'cert','mod',"Capacité à mener la certification à son terme, y compris comme organisme habilité."],
+[8,2,"Positionnement à l'entrée",['AFC','CFA'],null,null,""],
+[9,3,"Information sur les conditions de déroulement",T,null,'ref',"Reformulé sans changement de fond."],
+[10,3,"Adaptation de la prestation et du suivi",T,null,null,""],
+[11,3,"Évaluation de l'atteinte des objectifs",T,null,null,""],
+[12,3,"Engagement et prévention des ruptures de parcours",['AFC','CFA'],null,'mod',"Ajout : violences sexistes et sexuelles, harcèlement, discriminations."],
+[13,3,"Alternance : coordination centre / entreprise",['AFC','CFA'],'alt',null,""],
+[14,3,"CFA : accompagnement socio-professionnel et éducatif",['CFA'],null,'mod',"Ruptures de contrat traitées rapidement."],
+[15,3,"CFA : droits, devoirs, santé et sécurité des apprentis",['CFA'],null,'mod',"Information renforcée, coordonnées du médiateur de l'apprentissage."],
+[16,3,"Certifications : présentation des candidats",['AFC','VAE','CFA'],'cert',null,""],
+[17,4,"Moyens humains, techniques et locaux",T,null,null,""],
+[18,4,"Coordination des intervenants",T,null,null,""],
+[19,4,"Ressources pédagogiques et appropriation",T,null,'mod',"À distance : preuve du suivi effectif ; référent pédagogique au-delà d'un seuil de formateurs (seuil à vérifier)."],
+[20,4,"CFA : mobilité, référent handicap, conseil de perfectionnement",['CFA'],null,'mod',"Gouvernance qualité ; encadrement renforcé sous un seuil d'heures assurées par les permanents (seuil à vérifier)."],
+[21,5,"Compétences des intervenants",T,null,null,""],
+[22,5,"Développement des compétences des salariés",T,null,null,""],
+[23,6,"Veille légale et réglementaire",T,null,null,""],
+[24,6,"Veille métiers, compétences, emplois",T,null,null,""],
+[25,6,"Veille pédagogique et technologique",T,null,null,""],
+[26,6,"Handicap : réseau et expertises",T,null,null,""],
+[27,6,"Sous-traitance et portage salarial",T,'st','mod',"Contrat écrit, répartition des responsabilités, respect du référentiel."],
+[28,6,"Formation en situation de travail : réseau socio-économique",['AFC','CFA'],'fest',null,""],
+[29,6,"CFA : insertion professionnelle et poursuite d'études",['CFA'],null,null,""],
+[30,7,"Recueil des appréciations",T,null,'mod',"Financeurs consultés le cas échéant."],
+[31,7,"Traitement des réclamations et aléas",T,null,'ref',"Reformulé sans changement de fond."],
+[32,7,"Amélioration continue",T,null,'mod',"Ajout : analyse des risques pesant sur la qualité."],
+[33,7,"CFA : évaluation des contenus par les apprentis",['CFA'],null,'new',"Nouveau. Distinct de la satisfaction ; résultats partagés avec les équipes."]
+].map(a=>({n:a[0],c:a[1],t:a[2],cat:a[3],cond:a[4],rev:a[5],note:a[6]}));
+const STATUTS=['À vérifier','Conforme','À sécuriser','Manquant'];
+const VTYPES={23:"Réglementaire (23)",24:"Métiers (24)",25:"Pédagogique (25)",26:"Handicap (26)"};
+const ONGLETS=[['synthese','Synthèse'],['indicateurs','Indicateurs'],['actions','Plan d\u2019action'],['veille','Veille'],['agents','Agents'],['centre','Mon centre']];
+
+let S=charger();
+function vide(){return{centre:{nom:'',nda:'',siret:'',cats:['AFC'],cert:false,alt:false,fest:false,st:false,domaines:[],certificateur:'',typeAudit:'',dateAudit:'',finCertificat:'',dateBPF:''},ind:{},actions:[],veille:[],maj:''}}
+function charger(){let d=null;try{d=JSON.parse(localStorage.getItem(CLE))}catch(e){}
+  if(!d&&DONNEES_INITIALES)d=DONNEES_INITIALES;const v=vide();if(!d)return v;
+  return{...v,...d,centre:{...v.centre,...(d.centre||{})}}}
+function sauver(){S.maj=new Date().toISOString();try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}entete()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cls=s=>'s-'+s.normalize('NFD').replace(/[^A-Za-z]/g,'');
+const jours=d=>d?Math.ceil((new Date(d)-new Date(new Date().toDateString()))/864e5):null;
+const fr=d=>d?new Date(d).toLocaleDateString('fr-FR'):'—';
+
+function applicable(i){const c=S.centre;if(!i.cat.some(x=>c.cats.includes(x)))return false;
+  if(i.cond==='cert')return!!c.cert;if(i.cond==='alt')return!!c.alt||c.cats.includes('CFA');if(i.cond==='fest')return!!c.fest;if(i.cond==='st')return!!c.st;return true}
+function statut(i){return applicable(i)?(S.ind[i.n]?.s||'À vérifier'):'N.A.'}
+function compte(){const r={total:0,'Conforme':0,'À sécuriser':0,'Manquant':0,'À vérifier':0,na:0};
+  IND.forEach(i=>{const s=statut(i);if(s==='N.A.')r.na++;else{r.total++;r[s]++}});return r}
+
+function entete(){document.getElementById('titre').textContent='Tableau de bord Qualiopi'+(S.centre.nom?' — '+S.centre.nom:'');
+  document.getElementById('sous').textContent='Référentiel à 33 indicateurs (depuis le 1er novembre 2026)'+(S.maj?' · enregistré le '+new Date(S.maj).toLocaleString('fr-FR'):'')}
+function aller(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='t-'+id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));RENDU[id]()}
+
+/* ---------- Synthèse ---------- */
+function alertes(){const a=[],c=S.centre;
+  if(!c.nom)a.push(['bad','Commencez par remplir l\u2019onglet « Mon centre » : les indicateurs applicables en dépendent.']);
+  [['dateAudit','Audit '+(c.typeAudit||'')],['finCertificat','Fin de validité du certificat'],['dateBPF','Échéance du BPF']].forEach(([k,l])=>{const j=jours(c[k]);
+    if(j===null)return;if(j<0)a.push(['bad',l+' : date dépassée ('+fr(c[k])+').']);else if(j<=30)a.push(['bad',l+' dans '+j+' jour(s) ('+fr(c[k])+').']);else if(j<=90)a.push(['',l+' dans '+j+' jours ('+fr(c[k])+').'])});
+  const m=IND.filter(i=>statut(i)==='Manquant');if(m.length)a.push(['bad',m.length+' indicateur(s) sans preuve : '+m.map(i=>i.n).join(', ')+'.']);
+  const f=IND.filter(i=>statut(i)==='À sécuriser');if(f.length)a.push(['',f.length+' indicateur(s) à sécuriser : '+f.map(i=>i.n).join(', ')+'.']);
+  const r=IND.filter(i=>i.rev&&i.rev!=='ref'&&applicable(i)&&!(S.ind[i.n]?.revu));
+  if(r.length)a.push(['','Indicateurs révisés en 2026 pas encore relus : '+r.map(i=>i.n).join(', ')+'.']);
+  const ret=S.actions.filter(x=>x.statut!=='Fait'&&x.echeance&&jours(x.echeance)<0);if(ret.length)a.push(['bad',ret.length+' action(s) en retard.']);
+  Object.keys(VTYPES).forEach(t=>{const e=S.veille.filter(v=>String(v.type)===t).map(v=>v.date).sort().pop();const j=e?-jours(e):null;
+    if(j===null)a.push(['','Veille '+VTYPES[t]+' : aucune entrée.']);else if(j>120)a.push(['','Veille '+VTYPES[t]+' : dernière entrée il y a '+j+' jours.'])});
+  const sansAction=S.veille.filter(v=>!v.action||v.statut==='à valider').length;if(sansAction)a.push(['',sansAction+' entrée(s) de veille sans décision : la collecte seule ne vaut pas preuve.']);
+  if(!a.length)a.push(['ok','Rien d\u2019urgent d\u2019après les données saisies.']);return a}
+function rSynthese(){const k=compte(),p=k.total?Math.round(100*k.Conforme/k.total):0,j=jours(S.centre.dateAudit);
+  document.getElementById('t-synthese').innerHTML=`
+  <div class="grid">
+    <div class="card kpi"><b>${p} %</b><span>${k.Conforme} indicateur(s) conforme(s) sur ${k.total} applicable(s)</span><div class="bar"><i style="width:${p}%"></i></div></div>
+    <div class="card kpi"><b style="color:var(--bad)">${k.Manquant}</b><span>manquant(s)</span></div>
+    <div class="card kpi"><b style="color:var(--warn)">${k['À sécuriser']}</b><span>à sécuriser</span></div>
+    <div class="card kpi"><b style="color:var(--info)">${k['À vérifier']}</b><span>à vérifier · ${k.na} non applicable(s)</span></div>
+    <div class="card kpi"><b>${j===null?'—':(j<0?'passé':'J-'+j)}</b><span>prochain audit ${esc(S.centre.typeAudit||'')} ${S.centre.dateAudit?'· '+fr(S.centre.dateAudit):''}</span></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>À traiter en priorité</h2><ul class="alert">${alertes().map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul></div>
+  <div class="card" style="margin-top:14px"><h2>Par critère</h2><div class="wrap"><table><tr><th>Critère</th><th>Conformes</th><th>À sécuriser</th><th>Manquants</th><th>À vérifier</th></tr>
+  ${Object.keys(CRIT).map(c=>{const l=IND.filter(i=>i.c==c&&applicable(i)),n=s=>l.filter(i=>statut(i)===s).length;
+    return`<tr><td>${c}. ${CRIT[c]}</td><td>${n('Conforme')} / ${l.length}</td><td>${n('À sécuriser')}</td><td>${n('Manquant')}</td><td>${n('À vérifier')}</td></tr>`}).join('')}</table></div>
+  <p class="note">Ce tableau reflète uniquement ce que vous avez saisi. « Conforme » suppose qu'une preuve réelle a été examinée. Seul le certificateur statue.</p></div>`}
+
+/* ---------- Indicateurs ---------- */
+function rIndicateurs(){let h='<p class="note">Intitulés résumés : la lettre du référentiel et du guide de lecture en vigueur fait foi. Les indicateurs hors périmètre de votre centre passent seuls en « N.A. ».</p><div class="wrap"><table><tr><th>N°</th><th>Indicateur</th><th>Statut</th><th>Preuve examinée</th><th>Manque / action</th></tr>';
+  let c=0;IND.forEach(i=>{if(i.c!==c){c=i.c;h+=`<tr class="crit"><td colspan="5">Critère ${c} — ${CRIT[c]}</td></tr>`}
+    const s=statut(i),d=S.ind[i.n]||{},na=s==='N.A.';
+    const rev=i.rev==='new'?'<span class="tag rev">nouveau 2026</span>':i.rev==='mod'?'<span class="tag rev">révisé 2026</span>':i.rev==='ref'?'<span class="tag s-NA">reformulé</span>':'';
+    h+=`<tr><td><b>${i.n}</b></td><td>${esc(i.t)} ${rev}${i.note?`<div class="note">${esc(i.note)}</div>`:''}
+      ${i.rev&&i.rev!=='ref'&&!na?`<label style="display:inline-flex;gap:6px;margin:4px 0 0"><input type="checkbox" style="width:auto" ${d.revu?'checked':''} onchange="maj(${i.n},'revu',this.checked)"> relu avec le texte officiel</label>`:''}</td>
+      <td>${na?'<span class="tag s-NA">N.A.</span>':`<select class="${cls(s)}" onchange="maj(${i.n},'s',this.value);rIndicateurs()">${STATUTS.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>`}</td>
+      <td>${na?'':`<textarea placeholder="Nom de la pièce, date, où elle se trouve" onchange="maj(${i.n},'preuve',this.value)">${esc(d.preuve)}</textarea>`}</td>
+      <td>${na?'<span class="note">Hors périmètre du centre</span>':`<textarea placeholder="Ce qui manque, ce qu'il faut faire" onchange="maj(${i.n},'note',this.value)">${esc(d.note)}</textarea>`}</td></tr>`});
+  document.getElementById('t-indicateurs').innerHTML=h+'</table></div>'}
+function maj(n,k,v){S.ind[n]={...(S.ind[n]||{}),[k]:v};sauver()}
+
+/* ---------- Actions ---------- */
+function rActions(){const l=S.actions;document.getElementById('t-actions').innerHTML=`
+  <div class="card"><h2>Nouvelle action</h2><div class="row">
+    <div><label>Action</label><input id="a-t"></div><div><label>Indicateur lié</label><select id="a-i"><option value="">—</option>${IND.map(i=>`<option value="${i.n}">${i.n} · ${esc(i.t)}</option>`).join('')}</select></div>
+    <div><label>Responsable</label><input id="a-r"></div><div><label>Échéance</label><input id="a-e" type="date"></div></div>
+    <label>Preuve attendue</label><input id="a-p"><p><button class="pri" onclick="ajAction()">Ajouter</button></p></div>
+  <div class="wrap" style="margin-top:14px"><table><tr><th>Action</th><th>Ind.</th><th>Responsable</th><th>Échéance</th><th>Preuve attendue</th><th>Statut</th><th></th></tr>
+  ${l.length?l.map((a,x)=>{const j=jours(a.echeance),r=a.statut!=='Fait'&&j!==null&&j<0;return`<tr><td>${esc(a.titre)}</td><td>${esc(a.ind)}</td><td>${esc(a.resp)}</td><td>${fr(a.echeance)} ${r?'<span class="tag s-Manquant">retard</span>':''}</td><td>${esc(a.preuve)}</td>
+   <td><select onchange="S.actions[${x}].statut=this.value;sauver();rActions()">${['À faire','En cours','Fait'].map(s=>`<option ${s===a.statut?'selected':''}>${s}</option>`).join('')}</select></td>
+   <td><button class="sm" onclick="if(confirm('Supprimer cette action ?')){S.actions.splice(${x},1);sauver();rActions()}">Suppr.</button></td></tr>`}).join(''):'<tr><td colspan="7" class="note">Aucune action. Ajoutez-en une ci-dessus.</td></tr>'}</table></div>`}
+function ajAction(){const g=i=>document.getElementById(i).value.trim();if(!g('a-t'))return alert('Décrivez l\u2019action.');
+  S.actions.push({titre:g('a-t'),ind:g('a-i'),resp:g('a-r'),echeance:g('a-e'),preuve:g('a-p'),statut:'À faire',cree:new Date().toISOString().slice(0,10)});sauver();rActions()}
+
+/* ---------- Veille ---------- */
+function rVeille(){const l=[...S.veille].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('t-veille').innerHTML=`
+  <div class="card"><h2>Nouvelle entrée de veille</h2><div class="row">
+    <div><label>Date de consultation</label><input id="v-d" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div><label>Type</label><select id="v-t">${Object.entries(VTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+    <div><label>Domaine de formation</label><input id="v-dom" list="doms"><datalist id="doms">${S.centre.domaines.map(d=>`<option>${esc(d.nom)}</option>`).join('')}</datalist></div>
+    <div><label>Source</label><input id="v-s" placeholder="Légifrance, OPCO…"></div><div><label>Lien</label><input id="v-l" placeholder="https://"></div></div>
+    <label>Information retenue</label><textarea id="v-r"></textarea>
+    <div class="row"><div><label>Impact pour le centre</label><textarea id="v-i"></textarea></div><div><label>Action décidée (c'est elle qui vaut preuve)</label><textarea id="v-a"></textarea></div></div>
+    <p><button class="pri" onclick="ajVeille()">Ajouter</button> <button onclick="document.getElementById('vimp').click()">Importer veille.json (API)</button>
+    <button id="vrun" onclick="lancerVeille()" hidden>Lancer la veille automatique</button><input id="vimp" type="file" accept=".json" hidden onchange="impVeille(this)"></p></div>
+  <div class="wrap" style="margin-top:14px"><table><tr><th>Date</th><th>Type</th><th>Domaine</th><th>Source</th><th>Information</th><th>Impact</th><th>Action décidée</th><th></th></tr>
+  ${l.length?l.map(v=>{const x=S.veille.indexOf(v);return`<tr><td>${fr(v.date)}</td><td>${esc(VTYPES[v.type]||v.type)}</td><td>${esc(v.domaine)}</td>
+   <td>${/^https?:\/\//.test(v.lien||'')?`<a href="${esc(v.lien)}" target="_blank" rel="noopener">${esc(v.source||'lien')}</a>`:esc(v.source)}</td>
+   <td>${esc(v.resume)}</td><td>${esc(v.impact)}</td><td>${v.statut==='à valider'?'<span class="tag s-Asecuriser">à valider</span> ':''}<textarea onchange="S.veille[${x}].action=this.value;S.veille[${x}].statut=this.value?'validée':'à valider';sauver()">${esc(v.action)}</textarea></td>
+   <td><button class="sm" onclick="if(confirm('Supprimer cette entrée ?')){S.veille.splice(${x},1);sauver();rVeille()}">Suppr.</button></td></tr>`}).join(''):'<tr><td colspan="8" class="note">Aucune entrée.</td></tr>'}</table></div>`;
+  if(API)document.getElementById('vrun').hidden=false}
+function ajVeille(){const g=i=>document.getElementById(i).value.trim();if(!g('v-r'))return alert('Indiquez l\u2019information retenue.');
+  S.veille.push({date:g('v-d'),type:g('v-t'),domaine:g('v-dom'),source:g('v-s'),lien:g('v-l'),resume:g('v-r'),impact:g('v-i'),action:g('v-a'),statut:g('v-a')?'validée':'à valider'});sauver();rVeille()}
+function fusionVeille(arr){let n=0;(arr||[]).forEach(v=>{if(!S.veille.some(e=>e.lien===v.lien&&e.resume===v.resume)){S.veille.push({statut:'à valider',action:'',...v});n++}});sauver();rVeille();alert(n+' entrée(s) ajoutée(s), à valider.')}
+function impVeille(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);fusionVeille(Array.isArray(d)?d:d.elements)}catch(e){alert('Fichier illisible.')}});inp.value=''}
+async function lancerVeille(){const b=document.getElementById('vrun');b.disabled=true;b.textContent='Veille en cours…';
+  try{const r=await fetch('api/veille/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({centre:S.centre})});const d=await r.json();if(!r.ok)throw new Error(d.erreur||r.status);fusionVeille(d.elements)}
+  catch(e){alert('La veille a échoué : '+e.message)}b.disabled=false;b.textContent='Lancer la veille automatique'}
+
+/* ---------- Agents ---------- */
+let API=false,AGENTS=[];
+async function sonderAPI(){if(location.protocol==='file:')return;try{const r=await fetch('api/agents',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({centre:S.centre})});if(r.ok){const d=await r.json();AGENTS=d.agents;API=d}}catch(e){}}
+function rAgents(){const el=document.getElementById('t-agents');
+  if(!API){el.innerHTML=`<div class="card"><h2>Agents par domaine</h2><p>Les agents ne sont pas branchés sur cette page. Le tableau de bord fonctionne sans eux.</p>
+   <p>Pour les activer : ouvrez le dossier <b>api</b> du paquet, renseignez votre clé (DeepSeek ou autre) dans le fichier <b>.env</b>, lancez <code>node agents.mjs serve</code>, puis ouvrez <code>http://localhost:8787</code>.</p>
+   <p class="note">Sans API, les mêmes agents s'utilisent dans ChatGPT, Claude ou Grok avec les fichiers du dossier « agents ».</p></div>`;return}
+  el.innerHTML=`<div class="card"><h2>Poser une question à un agent</h2><p class="note">Fournisseur : ${esc(API.fournisseur)} · modèle : ${esc(API.modele)}. La fiche du centre et l'état des indicateurs sont joints à chaque question.</p>
+   <div class="row"><div><label>Agent</label><select id="g-a">${AGENTS.map(a=>`<option value="${esc(a.id)}">${esc(a.nom)}</option>`).join('')}</select></div></div>
+   <label>Votre question</label><textarea id="g-q" placeholder="Ex. : Que dois-je montrer à l'auditeur pour l'indicateur 2 ?"></textarea>
+   <p><button class="pri" id="g-b" onclick="demander()">Envoyer</button></p><div class="chat" id="g-c"><span class="note">Les réponses s'affichent ici.</span></div>
+   <p class="note">Une réponse d'agent est une aide à la préparation. Vérifiez toute règle sur la source officielle citée.</p></div>`}
+async function demander(){const q=document.getElementById('g-q').value.trim(),a=document.getElementById('g-a').value,c=document.getElementById('g-c'),b=document.getElementById('g-b');if(!q)return;
+  if(c.querySelector('.note'))c.textContent='';const eq=document.createElement('div');eq.className='q';eq.textContent='Vous : '+q;c.append(eq);const ea=document.createElement('div');ea.className='a';ea.textContent='…';c.append(ea);b.disabled=true;
+  try{const etat=IND.filter(applicable).map(i=>i.n+':'+statut(i)).join(' ');
+    const r=await fetch('api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a,question:q,centre:S.centre,etat})});const d=await r.json();if(!r.ok)throw new Error(d.erreur||r.status);ea.textContent=d.reponse}
+  catch(e){ea.textContent='Erreur : '+e.message}b.disabled=false;c.scrollTop=c.scrollHeight;document.getElementById('g-q').value=''}
+
+/* ---------- Centre ---------- */
+function rCentre(){const c=S.centre,f=(k,l,t='text')=>`<div><label>${l}</label><input type="${t}" value="${esc(c[k])}" onchange="S.centre['${k}']=this.value;sauver()"></div>`;
+  const ck=(k,l)=>`<label><input type="checkbox" ${c[k]?'checked':''} onchange="S.centre['${k}']=this.checked;sauver()"> ${l}</label>`;
+  document.getElementById('t-centre').innerHTML=`
+  <div class="card"><h2>Identité</h2><div class="row">${f('nom','Nom de l\u2019organisme')}${f('nda','Numéro de déclaration d\u2019activité')}${f('siret','SIRET')}${f('certificateur','Organisme certificateur')}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Périmètre — décide des indicateurs applicables</h2>
+   <div class="checks">${[['AFC','Actions de formation'],['CBC','Bilans de compétences'],['VAE','VAE'],['CFA','Apprentissage (CFA)']].map(([k,l])=>`<label><input type="checkbox" ${c.cats.includes(k)?'checked':''} onchange="cat('${k}',this.checked)"> ${l}</label>`).join('')}</div>
+   <div class="checks">${ck('cert','Prestations menant à une certification professionnelle (RNCP / RS)')}${ck('alt','Formations en alternance')}${ck('fest','Formation en situation de travail (AFEST…)')}${ck('st','Recours à la sous-traitance ou au portage salarial')}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Échéances</h2><div class="row">
+   <div><label>Type du prochain audit</label><select onchange="S.centre.typeAudit=this.value;sauver()">${['','initial','de surveillance','de renouvellement'].map(x=>`<option ${x===c.typeAudit?'selected':''}>${x}</option>`).join('')}</select></div>
+   ${f('dateAudit','Date du prochain audit','date')}${f('finCertificat','Fin de validité du certificat','date')}${f('dateBPF','Échéance du BPF','date')}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Domaines de formation</h2><p class="note">Un agent métier et une veille (indicateur 24) par domaine. Indiquez les sources à suivre : observatoire de branche, OPCO, fédération.</p>
+   <div class="wrap"><table><tr><th>Domaine</th><th>Sources à suivre (une adresse par ligne)</th><th></th></tr>
+   ${c.domaines.map((d,x)=>`<tr><td><input value="${esc(d.nom)}" onchange="S.centre.domaines[${x}].nom=this.value;sauver()"></td><td><textarea onchange="S.centre.domaines[${x}].sources=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);sauver()">${esc((d.sources||[]).join('\n'))}</textarea></td><td><button class="sm" onclick="S.centre.domaines.splice(${x},1);sauver();rCentre()">Suppr.</button></td></tr>`).join('')}
+   </table></div><p><button onclick="S.centre.domaines.push({nom:'',sources:[]});sauver();rCentre()">Ajouter un domaine</button></p></div>
+  <div class="card noprint" style="margin-top:14px"><h2>Données</h2><p class="note">Tout est enregistré dans ce navigateur uniquement. Utilisez « Exporter » pour sauvegarder ou changer d'ordinateur.</p>
+   <button onclick="if(confirm('Effacer toutes les données de ce tableau de bord ?')){try{localStorage.removeItem(CLE)}catch(e){}S=vide();aller('centre');entete()}">Tout effacer</button></div>`}
+function cat(k,on){const s=new Set(S.centre.cats);on?s.add(k):s.delete(k);S.centre.cats=[...s];sauver()}
+
+/* ---------- Import / export ---------- */
+function exporter(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='tableau-de-bord-qualiopi-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.centre)throw 0;const v=vide();S={...v,...d,centre:{...v.centre,...d.centre}};sauver();aller('synthese')}catch(e){alert('Ce fichier n\u2019est pas une sauvegarde du tableau de bord.')}});inp.value=''}
+
+const RENDU={synthese:rSynthese,indicateurs:rIndicateurs,actions:rActions,veille:rVeille,agents:()=>{rAgents();if(API)sonderAPI().then(rAgents)},centre:rCentre};
+document.getElementById('nav').innerHTML=ONGLETS.map(([i,l])=>`<button data-t="${i}" onclick="aller('${i}')">${l}</button>`).join('');
+entete();sonderAPI().then(()=>aller(S.centre.nom?'synthese':'centre'));
+</script>
+</body>
+</html>

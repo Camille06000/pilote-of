@@ -1,0 +1,88 @@
+# Critère 6 — Inscription dans l'environnement professionnel
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 23
+    criterion_id: 6
+    title: "Veille légale et réglementaire sur le champ de la formation professionnelle, avec exploitation des enseignements (résumé fidèle)"
+    objective: "Suivre le droit de la formation ET en tirer des conséquences concrètes"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Sources de veille identifiées, veille régulière tracée, ET exploitation démontrée (ex. mise à jour des modèles suite à un texte — la transition RNQ 2026 est un cas d'exploitation idéal)"
+    evidence_examples: ["tableau de veille daté avec sources et actions", "abonnements (Légifrance, ministère, France compétences)", "modifications de documents datées suite à une évolution"]
+    common_gaps: ["veille = liste d'abonnements sans aucune exploitation", "tableau créé la veille de l'audit (incohérence de dates détectable)"]
+    audit_questions: ["Citez une évolution réglementaire récente et ce que vous avez changé en conséquence"]
+    nc_risk: "NC fréquente en surveillance"
+    corrective_actions: ["utiliser le skill veille : entrée datée + action associée à chaque évolution"]
+  - indicator_id: 24
+    criterion_id: 6
+    title: "Veille sur les évolutions des compétences, métiers et emplois des secteurs d'intervention, avec exploitation (résumé fidèle)"
+    objective: "Offre à jour par rapport aux besoins du marché"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Sources métiers (branches, observatoires, France compétences) suivies + impact sur l'offre démontré"
+    evidence_examples: ["tableau de veille métiers", "évolution d'un programme suite à une évolution métier"]
+    common_gaps: ["confusion avec la veille réglementaire", "aucune exploitation"]
+    audit_questions: ["Comment cette évolution métier a-t-elle modifié vos contenus ?"]
+    nc_risk: "moyenne"
+    corrective_actions: ["identifier 2-3 sources sectorielles réelles et tracer l'exploitation"]
+  - indicator_id: 25
+    criterion_id: 6
+    title: "Veille sur les innovations pédagogiques et technologiques, avec exploitation (résumé fidèle)"
+    objective: "Amélioration des modalités pédagogiques"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Veille pédagogique/technologique tracée + expérimentations ou évolutions concrètes"
+    evidence_examples: ["tableau de veille pédagogique", "test d'un nouvel outil documenté", "formation de formateurs aux nouvelles modalités"]
+    common_gaps: ["veille déclarée mais aucune trace d'exploitation"]
+    audit_questions: ["Quelle innovation avez-vous testée ou écartée récemment, et pourquoi ?"]
+    nc_risk: "faible à moyenne"
+    corrective_actions: ["tracer même les expérimentations non retenues (décision motivée = exploitation)"]
+  - indicator_id: 26
+    criterion_id: 6
+    title: "Mobilisation des expertises, outils et réseaux pour accueillir, accompagner/former ou orienter les publics en situation de handicap (résumé fidèle)"
+    objective: "Capacité réelle d'accueil, d'adaptation ou d'orientation"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Référent/process identifié, partenaires réels (Agefiph, Cap emploi, RHF…), procédure d'accueil-adaptation-orientation, preuves des cas traités s'il y en a eu"
+    evidence_examples: ["procédure handicap", "liste de partenaires avec contacts réels", "registre des demandes d'adaptation", "adaptations réalisées documentées"]
+    common_gaps: ["procédure copiée-collée sans partenaires réels", "adaptation « inventée » sans preuve (INTERDIT — voir règles fondamentales)"]
+    audit_questions: ["Avez-vous accueilli un bénéficiaire en situation de handicap ? Montrez le traitement. Sinon, montrez votre processus et vos relais"]
+    nc_risk: "NC fréquente ; renforcée dans le référentiel révisé 2026"
+    corrective_actions: ["désigner un référent, nouer 2-3 contacts partenaires réels, créer le registre"]
+  - indicator_id: 27
+    criterion_id: 6
+    title: "Sous-traitance/portage salarial : le prestataire s'assure du respect de la conformité au référentiel (résumé fidèle)"
+    objective: "La qualité s'applique aussi aux prestations confiées à des tiers"
+    applies_to: [AFC, CBC, VAE, CFA]
+    exceptions: ["N.A. si aucune sous-traitance — le déclarer explicitement", "⚠️ Renforcé au 01/11/2026 (traçabilité contractuelle — décret 2026-728)"]
+    expected_outcome: "Sélection documentée, contrat avec exigences qualité, contrôle effectif (documents, évaluations, retours stagiaires)"
+    evidence_examples: ["contrats de sous-traitance avec clauses qualité", "grille de sélection", "évaluations des sous-traitants", "pièces administratives (vigilance)"]
+    common_gaps: ["contrat sans clause qualité", "aucun contrôle du sous-traitant", "règles CPF spécifiques ignorées"]
+    audit_questions: ["Comment vous assurez-vous que ce sous-traitant respecte le référentiel ?"]
+    nc_risk: "élevée, en durcissement"
+    corrective_actions: ["avenant qualité au contrat", "plan de contrôle annuel (skill audit-formateur)"]
+  - indicator_id: 28
+    criterion_id: 6
+    title: "Formation en situation de travail : mobilisation du réseau socio-économique pour co-construire l'ingénierie et favoriser l'accueil en entreprise (résumé fidèle)"
+    objective: "Ancrage entreprise des parcours avec périodes en situation de travail (AFEST, stages)"
+    applies_to: [AFC, CFA]
+    exceptions: ["N.A. sans périodes de formation en situation de travail"]
+    expected_outcome: "Partenariats entreprises réels, co-construction documentée (référents, protocoles AFEST)"
+    evidence_examples: ["conventions avec entreprises", "protocoles AFEST", "réunions de co-construction tracées"]
+    common_gaps: ["AFEST déclarée sans protocole"]
+    audit_questions: ["Montrez la co-construction avec l'entreprise sur ce parcours"]
+    nc_risk: "moyenne"
+    corrective_actions: ["formaliser le protocole et les rôles"]
+  - indicator_id: 29
+    criterion_id: 6
+    title: "CFA : actions concourant à l'insertion professionnelle ou à la poursuite d'études (résumé fidèle)"
+    objective: "Le CFA travaille l'après-parcours des apprentis"
+    applies_to: [CFA]
+    exceptions: ["N.A. hors apprentissage"]
+    expected_outcome: "Actions réelles : job dating, ateliers CV, partenariats d'insertion, suivi des sorties"
+    evidence_examples: ["programme d'actions insertion", "suivi des sorties (enquêtes)", "conventions partenaires"]
+    common_gaps: ["aucun suivi du devenir des apprentis"]
+    audit_questions: ["Que deviennent vos apprentis ? Comment le savez-vous ?"]
+    nc_risk: "moyenne à élevée pour un CFA"
+    corrective_actions: ["mettre en place l'enquête de devenir + 2 actions annuelles tracées"]

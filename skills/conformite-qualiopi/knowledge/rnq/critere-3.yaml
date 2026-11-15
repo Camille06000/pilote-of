@@ -1,0 +1,109 @@
+# Critère 3 — Adaptation, accompagnement, suivi
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 9
+    criterion_id: 3
+    title: "Information des publics sur les conditions de déroulement de la prestation (résumé fidèle)"
+    objective: "Le bénéficiaire sait où, quand, comment, avec qui, avec quelles règles"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Avant l'entrée : convocation/livret d'accueil/règlement intérieur communiqués (horaires, lieu/plateforme, matériel, contacts, modalités pratiques)"
+    evidence_examples: ["convocation", "livret d'accueil", "preuve d'envoi du règlement intérieur", "mail d'accès plateforme"]
+    common_gaps: ["convocations non conservées", "RI jamais transmis", "informations pratiques divergentes de la convention"]
+    audit_questions: ["Montrez ce que ce stagiaire a reçu avant son entrée en formation"]
+    nc_risk: "faible à moyenne"
+    corrective_actions: ["modèle de convocation systématique + archivage des envois"]
+
+  - indicator_id: 10
+    criterion_id: 3
+    title: "Mise en œuvre et adaptation de la prestation, de l'accompagnement et du suivi aux publics (résumé fidèle)"
+    objective: "La prestation réellement délivrée correspond au prévu et s'adapte aux bénéficiaires"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Traces de réalisation et d'adaptation : suivi pédagogique, ajustements documentés, accompagnement individualisé quand prévu"
+    evidence_examples: ["feuilles de suivi", "comptes rendus de séance", "traces LMS", "échanges d'accompagnement"]
+    common_gaps: ["aucune trace entre l'entrée et l'évaluation finale", "adaptations réelles jamais documentées"]
+    audit_questions: ["Comment suivez-vous la progression de ce stagiaire en cours de parcours ?"]
+    nc_risk: "moyenne"
+    corrective_actions: ["formaliser un point de suivi minimal par parcours"]
+
+  - indicator_id: 11
+    criterion_id: 3
+    title: "Évaluation de l'atteinte des objectifs par les bénéficiaires (résumé fidèle)"
+    objective: "Mesurer les acquis au regard des objectifs annoncés"
+    applies_to: [AFC, CBC, VAE, CFA]
+    exceptions: ["Attendus adaptés CBC/VAE (document de synthèse…) — voir guide de lecture"]
+    expected_outcome: "Évaluation des acquis alignée sur les objectifs (quiz, mise en situation, grille), corrigée, datée, conservée, restituée"
+    evidence_examples: ["évaluations finales corrigées", "grilles de compétences", "relevés de résultats"]
+    common_gaps: ["seul le questionnaire de satisfaction existe (≠ évaluation des acquis)", "évaluation sans lien avec les objectifs"]
+    audit_questions: ["Montrez l'évaluation des acquis de ce dossier et son lien avec les objectifs"]
+    nc_risk: "NC fréquente et significative"
+    corrective_actions: ["créer l'évaluation alignée sur chaque objectif", "distinguer satisfaction / acquis"]
+
+  - indicator_id: 12
+    criterion_id: 3
+    title: "Mesures pour favoriser l'engagement des bénéficiaires et prévenir les ruptures de parcours (résumé fidèle)"
+    objective: "Détecter et traiter décrochage, absences, abandons"
+    applies_to: [AFC, CFA]
+    exceptions: ["Portée adaptée CBC/VAE — vérifier guide de lecture", "⚠️ Référentiel révisé 2026 : cet indicateur intègre la prévention des violences sexistes/sexuelles, du harcèlement et des discriminations (décret 2026-728) — vérifier le texte pour tout audit post-01/11/2026"]
+    expected_outcome: "Dispositif décrit ET appliqué : relances sur absences, suivi assiduité, traitement des abandons, registre des incidents"
+    evidence_examples: ["procédure de gestion des absences/abandons", "relances tracées", "registre incidents/abandons"]
+    common_gaps: ["abandons non tracés", "aucune relance documentée", "à distance : aucun suivi de connexion"]
+    audit_questions: ["Que faites-vous quand un stagiaire ne se connecte plus ? Montrez un cas réel"]
+    nc_risk: "moyenne, élevée en distanciel"
+    corrective_actions: ["procédure de relance + registre", "alertes d'assiduité LMS"]
+
+  - indicator_id: 13
+    criterion_id: 3
+    title: "Alternance : anticipation des missions en entreprise et coordination centre/entreprise pour la progressivité des apprentissages (résumé fidèle)"
+    objective: "Lien pédagogique réel entre centre et entreprise"
+    applies_to: [CFA]
+    exceptions: ["Applicable aux formations en alternance — N.A. sinon"]
+    expected_outcome: "Outils de liaison réellement utilisés : livret d'alternance, visites/points tuteurs, planning d'alternance articulé"
+    evidence_examples: ["livret d'apprentissage renseigné", "comptes rendus de visites en entreprise", "planning d'alternance"]
+    common_gaps: ["livret vierge", "aucun contact tuteur tracé"]
+    audit_questions: ["Montrez la coordination avec l'entreprise sur ce contrat"]
+    nc_risk: "élevée pour un CFA"
+    corrective_actions: ["remettre en service le livret + calendrier de contacts tuteurs"]
+
+  - indicator_id: 14
+    criterion_id: 3
+    title: "CFA : accompagnement socio-professionnel, éducatif et relatif à l'exercice de la citoyenneté (résumé fidèle)"
+    objective: "Mission éducative globale du CFA"
+    applies_to: [CFA]
+    exceptions: ["N.A. hors apprentissage"]
+    expected_outcome: "Actions réelles : aide sociale (logement, mobilité, santé), actions citoyennes, partenariats"
+    evidence_examples: ["programme d'actions", "conventions partenaires (missions locales…)", "traces d'ateliers"]
+    common_gaps: ["dispositif purement déclaratif"]
+    audit_questions: ["Quelles actions concrètes cette année ? Preuves ?"]
+    nc_risk: "moyenne"
+    corrective_actions: ["formaliser un programme annuel réaliste et le tracer"]
+
+  - indicator_id: 15
+    criterion_id: 3
+    title: "CFA : information des apprentis sur leurs droits et devoirs (apprenti et salarié) et sur les règles de santé/sécurité en milieu professionnel (résumé fidèle)"
+    objective: "Protection des apprentis"
+    applies_to: [CFA]
+    exceptions: ["N.A. hors apprentissage"]
+    expected_outcome: "Information délivrée et tracée (livret, séquence d'intégration, émargement de sensibilisation)"
+    evidence_examples: ["support d'accueil", "émargement séance droits/devoirs", "livret apprenti"]
+    common_gaps: ["information faite oralement sans trace"]
+    audit_questions: ["Comment et quand cette information est-elle délivrée ? Preuve ?"]
+    nc_risk: "moyenne"
+    corrective_actions: ["intégrer à l'accueil avec émargement"]
+
+  - indicator_id: 16
+    criterion_id: 3
+    title: "Prestations certifiantes : respect des exigences formelles de l'autorité de certification pour la présentation des candidats (résumé fidèle)"
+    objective: "Inscriptions aux examens conformes aux règles du certificateur"
+    applies_to: [AFC, VAE, CFA]
+    exceptions: ["Non certifiant : N.A."]
+    expected_outcome: "Process d'inscription aux épreuves conforme au règlement de certification (délais, dossiers, conditions), avec preuves"
+    evidence_examples: ["règlement d'examen du certificateur", "convocations aux épreuves", "bordereaux d'inscription"]
+    common_gaps: ["règles du certificateur non détenues", "inscriptions hors délais"]
+    audit_questions: ["Montrez le règlement du certificateur et un dossier de présentation"]
+    nc_risk: "élevée sur les certifiantes"
+    corrective_actions: ["se procurer et appliquer le règlement, tracer chaque inscription"]

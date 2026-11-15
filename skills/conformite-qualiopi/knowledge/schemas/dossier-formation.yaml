@@ -1,0 +1,34 @@
+# Schéma Dossier Formation — utilisé par check-dossier, cpf-edof, opco
+dossier_formation:
+  reference: ""
+  type: ""                  # individuel / intra / inter
+  categorie_action: ""      # AFC / CBC / VAE / CFA
+  beneficiaires: []         # identité SANS données sensibles inutiles
+  client: ""                # entreprise ou particulier
+  financeur: ""             # CPF, OPCO (lequel), employeur, autofinancement, FAF, autre
+  formation:
+    intitule: ""
+    objectifs: []
+    duree_heures: ""
+    dates: { debut: "", fin: "" }
+    modalite: ""            # présentiel / distanciel / hybride / AFEST
+    lieu_ou_plateforme: ""
+    tarif: ""
+    intervenants: []
+    certification_visee: "" # code RNCP/RS le cas échéant — jamais inventé
+  pieces:
+    avant: []               # analyse besoin, positionnement, programme, devis, convention/contrat, convocation, prise en charge...
+    pendant: []             # émargements/traces, évaluations intermédiaires, incidents...
+    apres: []               # évaluation des acquis, satisfaction, certificat de réalisation, facture...
+  # Chaque pièce référencée suit le schéma preuve.yaml
+  controles_coherence:      # champs à croiser systématiquement entre toutes les pièces
+    - identite_beneficiaire
+    - intitule_formation
+    - dates_et_duree
+    - horaires
+    - modalite
+    - tarif
+    - financeur_et_accord
+    - intervenant
+    - objectifs
+    - signatures_et_dates_de_signature

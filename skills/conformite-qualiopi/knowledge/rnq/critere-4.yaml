@@ -1,0 +1,53 @@
+# Critère 4 — Moyens pédagogiques, techniques et d'encadrement
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 17
+    criterion_id: 4
+    title: "Mise à disposition (ou garantie de mise à disposition) de moyens humains et techniques adaptés et d'un environnement approprié (résumé fidèle)"
+    objective: "Moyens réels cohérents avec la prestation et sa modalité"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Salles/plateformes, matériel, encadrement adaptés ; en distanciel : assistance technique et pédagogique identifiée"
+    evidence_examples: ["descriptif des moyens", "contrats de location/LMS", "hotline/assistance", "conventions de mise à disposition de plateaux"]
+    common_gaps: ["moyens annoncés non disponibles", "distanciel sans assistance identifiée"]
+    audit_questions: ["Faites-moi visiter (ou montrez la plateforme) pour cette prestation"]
+    nc_risk: "moyenne"
+    corrective_actions: ["documenter les moyens par prestation"]
+  - indicator_id: 18
+    criterion_id: 4
+    title: "Coordination des différents intervenants internes et externes (résumé fidèle)"
+    objective: "Organisation claire des rôles pédagogiques, administratifs, techniques"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Qui fait quoi identifié ; réunions/briefs tracés quand plusieurs intervenants"
+    evidence_examples: ["organigramme ou tableau des rôles", "comptes rendus de réunions pédagogiques", "briefs intervenants"]
+    common_gaps: ["coordination informelle jamais tracée"]
+    audit_questions: ["Comment briefez-vous un formateur externe sur cette session ?"]
+    nc_risk: "faible à moyenne"
+    corrective_actions: ["formaliser un brief type + traces"]
+  - indicator_id: 19
+    criterion_id: 4
+    title: "Mise à disposition de ressources pédagogiques et appropriation par les bénéficiaires (résumé fidèle)"
+    objective: "Les bénéficiaires disposent des ressources et peuvent s'en servir"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Ressources accessibles (supports, plateformes, documentation) + preuve d'accès/remise"
+    evidence_examples: ["supports remis (preuve de remise/accès LMS)", "bibliothèque de ressources", "statistiques de consultation"]
+    common_gaps: ["supports existants mais aucune preuve de mise à disposition"]
+    audit_questions: ["Comment ce stagiaire accède-t-il aux ressources après la séance ?"]
+    nc_risk: "faible"
+    corrective_actions: ["tracer la remise (mail, LMS, émargement de remise)"]
+  - indicator_id: 20
+    criterion_id: 4
+    title: "CFA : personnel dédié à la mobilité nationale/internationale, référent handicap, conseil de perfectionnement (résumé fidèle)"
+    objective: "Gouvernance et services obligatoires des CFA"
+    applies_to: [CFA]
+    exceptions: ["N.A. hors apprentissage", "⚠️ Renforcé dans le référentiel révisé 2026 — vérifier décret 2026-728 pour tout audit post-01/11/2026"]
+    expected_outcome: "Personnes nommées et actives ; conseil de perfectionnement réuni avec comptes rendus"
+    evidence_examples: ["lettres de mission", "PV du conseil de perfectionnement", "actions mobilité"]
+    common_gaps: ["conseil de perfectionnement jamais réuni", "référent handicap purement nominal"]
+    audit_questions: ["Montrez le dernier PV du conseil de perfectionnement"]
+    nc_risk: "élevée pour un CFA"
+    corrective_actions: ["nommer, réunir, tracer"]

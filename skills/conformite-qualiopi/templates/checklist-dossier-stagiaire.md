@@ -1,0 +1,5 @@
+# CHECK-LIST DOSSIER STAGIAIRE (adapter au financement / modalité / bénéficiaire)
+AVANT : ☐ demande/contexte ☐ analyse du besoin ☐ positionnement (si pertinent) + exploitation ☐ prérequis vérifiés ☐ programme (version datée) ☐ devis ☐ convention OU contrat (particulier autofinancé, avec rétractation) ☐ informations précontractuelles si requises ☐ convocation envoyée ☐ besoins d'accessibilité interrogés ☐ accord de financement ÉCRIT (OPCO/CPF : validation EDOF) ☐ intervenant désigné (fiche à jour)
+PENDANT : ☐ émargements par demi-journée OU traces distancielles conformes ☐ évaluations intermédiaires prévues ☐ incidents/absences tracés + relances ☐ adaptations documentées
+APRÈS : ☐ évaluation des acquis (alignée objectifs) ☐ satisfaction à chaud [☐ à froid] ☐ certificat de réalisation (heures = traces) ☐ facture conforme (= accord financeur) ☐ justificatifs transmis au financeur ☐ réclamations traitées ☐ retours exploités (plan d'amélioration)
+COHÉRENCE TRANSVERSALE : ☐ identité ☐ intitulé ☐ dates/durée/horaires ☐ modalité ☐ tarif ☐ financeur/accord ☐ intervenant ☐ objectifs ☐ signatures datées

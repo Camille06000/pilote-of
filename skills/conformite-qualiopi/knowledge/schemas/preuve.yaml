@@ -1,0 +1,14 @@
+# Schéma Preuve — matrice de preuves Qualiopi et pièces de dossier
+preuve:
+  id: ""
+  nom_document: ""
+  type: ""                  # procédure, enregistrement, contrat, trace numérique, capture, attestation...
+  date_document: ""         # date réelle portée par la pièce — jamais inventée
+  periode_couverte: ""
+  prestation_liee: ""       # référence du dossier/prestation — une preuve non rattachée est fragile
+  indicateurs_lies: []      # ex: [1, 4, 5]
+  emplacement: ""           # où la pièce est classée/conservée
+  statut: ""                # Conforme / À sécuriser / Manquant / N.A. / À vérifier
+  examen_contenu: false     # true uniquement si le CONTENU a été réellement examiné
+  problemes: []             # périmée, incohérente, non signée, non datée, non rattachée...
+  action: ""

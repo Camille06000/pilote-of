@@ -1,0 +1,41 @@
+# Critère 7 — Appréciations, réclamations, amélioration continue
+source:
+  source_url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038565568"
+  guide_lecture: "https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-07/guide_qualiopi_0.pdf"
+  source_version: "Arrêté 06/06/2019 + Guide de lecture V9 — applicable jusqu'au 31/10/2026"
+  verified_at: "2026-08-07"
+
+indicateurs:
+  - indicator_id: 30
+    criterion_id: 7
+    title: "Recueil des appréciations des parties prenantes : bénéficiaires, financeurs, équipes pédagogiques, entreprises (résumé fidèle)"
+    objective: "Écouter TOUTES les parties prenantes, pas seulement les stagiaires"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Dispositif de recueil couvrant les 4 familles de parties prenantes, avec retours réels collectés et exploitables"
+    evidence_examples: ["questionnaires à chaud/à froid remplis", "enquêtes entreprises/financeurs", "retours formateurs tracés"]
+    common_gaps: ["seuls les stagiaires sont interrogés", "questionnaires jamais dépouillés"]
+    audit_questions: ["Comment recueillez-vous l'avis des financeurs et des entreprises ? Montrez des retours réels"]
+    nc_risk: "NC fréquente (parties prenantes incomplètes)"
+    corrective_actions: ["ajouter un recueil simple financeurs/entreprises/formateurs (même 1 question)"]
+  - indicator_id: 31
+    criterion_id: 7
+    title: "Traitement des difficultés, réclamations et aléas survenus en cours de prestation (résumé fidèle)"
+    objective: "Réclamations et aléas identifiés, traités, tracés"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Canal de réclamation connu du public, registre tenu, traitement tracé (accusé, analyse, réponse, clôture), y compris aléas (annulation formateur, panne plateforme…)"
+    evidence_examples: ["registre des réclamations", "fiches de traitement", "réponses apportées", "gestion d'un aléa documentée"]
+    common_gaps: ["« aucune réclamation » sans dispositif démontrable", "réclamations traitées oralement sans trace"]
+    audit_questions: ["Montrez votre registre et le traitement d'une réclamation réelle (ou votre procédure si aucune)"]
+    nc_risk: "moyenne"
+    corrective_actions: ["ouvrir le registre, publier le canal de réclamation, tracer chaque cas"]
+  - indicator_id: 32
+    criterion_id: 7
+    title: "Mise en œuvre de mesures d'amélioration à partir de l'analyse des appréciations et réclamations (résumé fidèle)"
+    objective: "Boucle d'amélioration continue effective"
+    applies_to: [AFC, CBC, VAE, CFA]
+    expected_outcome: "Analyse périodique des retours + plan d'amélioration avec actions datées, responsables, et effets constatés"
+    evidence_examples: ["plan d'amélioration continue à jour", "revues périodiques tracées", "avant/après d'une amélioration"]
+    common_gaps: ["données collectées jamais analysées", "plan d'action sans suivi ni clôture"]
+    audit_questions: ["Citez une amélioration issue d'un retour stagiaire, avec la preuve du changement"]
+    nc_risk: "NC fréquente en surveillance/renouvellement"
+    corrective_actions: ["revue trimestrielle simple : retours → décisions → actions → vérification (skill plan-action)"]
