@@ -55,6 +55,7 @@ ul.alert li.ok{border-color:var(--ok);background:var(--okbg)}
 #logo{height:42px;max-width:170px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;display:none}
 .pilo{width:96px;flex:none}
 .bulle{background:var(--okbg);border-radius:14px;padding:12px 16px;flex:1}
+.modal{position:fixed;inset:0;background:rgba(15,25,35,.55);display:flex;align-items:center;justify-content:center;z-index:50}
 #impression{display:none;font:12pt/1.5 Georgia,serif;color:#000}
 #impression h1{font-size:17pt}#impression h2{font-size:13pt}#impression table{margin:8px 0}#impression td,#impression th{border:1px solid #999;font-size:10.5pt}
 .entdoc{display:flex;gap:16px;align-items:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:18px;font:10pt/1.4 system-ui,sans-serif}
@@ -79,6 +80,8 @@ header .tools,nav,button,.noprint{display:none!important}section{display:block!i
 <section id="t-indicateurs"></section>
 <section id="t-formations"></section>
 <section id="t-sessions"></section>
+<section id="t-facturation"></section>
+<section id="t-elearning"></section>
 <section id="t-actions"></section>
 <section id="t-veille"></section>
 <section id="t-documents"></section>
@@ -130,10 +133,10 @@ const IND=[
 ].map(a=>({n:a[0],c:a[1],t:a[2],cat:a[3],cond:a[4],rev:a[5],note:a[6]}));
 const STATUTS=['À vérifier','Conforme','À sécuriser','Manquant'];
 const VTYPES={23:"Réglementaire (23)",24:"Métiers (24)",25:"Pédagogique (25)",26:"Handicap (26)"};
-const ONGLETS=[['synthese','Synthèse'],['indicateurs','Indicateurs'],['formations','Formations'],['sessions','Sessions'],['documents','Documents'],['veille','Veille'],['actions','Plan d\u2019action'],['agents','Agents'],['centre','Mon centre']];
+const ONGLETS=[['synthese','Synthèse'],['indicateurs','Indicateurs'],['formations','Formations'],['sessions','Sessions'],['documents','Documents'],['facturation','Facturation'],['elearning','E-learning'],['veille','Veille'],['actions','Plan d\u2019action'],['agents','Agents'],['centre','Mon centre']];
 
 let S=charger();
-function vide(){return{centre:{nom:'',nda:'',siret:'',cats:['AFC'],cert:false,alt:false,fest:false,st:false,domaines:[],certificateur:'',typeAudit:'',dateAudit:'',finCertificat:'',dateBPF:'',logo:'',couleur:'#0f766e',adresse:'',tel:'',email:'',site:'',representant:'',referent:'',tva:''},ind:{},actions:[],veille:[],formations:[],sessions:[],maj:''}}
+function vide(){return{centre:{nom:'',nda:'',siret:'',cats:['AFC'],cert:false,alt:false,fest:false,st:false,domaines:[],certificateur:'',typeAudit:'',dateAudit:'',finCertificat:'',dateBPF:'',penalites:'',logo:'',couleur:'#0f766e',adresse:'',tel:'',email:'',site:'',representant:'',referent:'',tva:''},ind:{},actions:[],veille:[],formations:[],sessions:[],emargements:{},factures:[],numFact:{},cours:{},resultats:[],maj:''}}
 function charger(){let d=null;try{d=JSON.parse(localStorage.getItem(CLE))}catch(e){}
   if(!d&&DONNEES_INITIALES)d=DONNEES_INITIALES;const v=vide();if(!d)return v;
   return{...v,...d,centre:{...v.centre,...(d.centre||{})}}}
@@ -268,7 +271,7 @@ function rSessions(){const g=(i,l,t='text')=>`<div><label>${l}</label><input id=
   <div class="wrap" style="margin-top:14px"><table><tr><th>Formation</th><th>Dates</th><th>Client · financeur</th><th>Stagiaires</th><th>Documents du dossier</th><th></th></tr>
   ${S.sessions.length?S.sessions.map((s,x)=>{const f=S.formations.find(q=>q.id===s.formationId)||{};return`<tr><td><b>${esc(f.intitule||'(formation supprimée)')}</b><div class="note">${esc(s.lieu)} · ${esc(s.formateur)}</div></td><td>${fr(s.du)} → ${fr(s.au)}</td><td>${esc(s.client)}<div class="note">${esc(s.financeur)} · ${esc(s.prix)}</div></td><td>${stag(s).length}<div class="note">${esc(stag(s).join(', '))}</div></td>
    <td>${[['convention-formation','Convention'],['convocation','Convocation'],['feuille-emargement','Émargement'],['questionnaire-positionnement','Positionnement'],['questionnaire-satisfaction','Satisfaction'],['certificat-realisation','Certificat']].map(([m,l])=>`<button class="sm" onclick="docPour('${m}','${s.id}')">${l}</button>`).join(' ')}</td>
-   <td><button class="sm" onclick="dossierComplet('${s.id}')" title="Rédige les six documents du dossier avec l'IA">Tout le dossier (IA)</button> <button class="sm" onclick="if(confirm('Supprimer cette session ?')){S.sessions.splice(${x},1);sauver();rSessions()}">Suppr.</button></td></tr>`}).join(''):'<tr><td colspan="6" class="note">Aucune session.</td></tr>'}</table></div>`}
+   <td><button class="sm" onclick="EMARG='${s.id}';rSessions();document.getElementById('emarg').scrollIntoView()">Émargement numérique</button> <button class="sm" onclick="dossierComplet('${s.id}')" title="Rédige les six documents du dossier avec l'IA">Tout le dossier (IA)</button> <button class="sm" onclick="if(confirm('Supprimer cette session ?')){S.sessions.splice(${x},1);sauver();rSessions()}">Suppr.</button></td></tr>`}).join(''):'<tr><td colspan="6" class="note">Aucune session.</td></tr>'}</table></div>${blocEmarg()}`}
 function ajSession(){const g=i=>document.getElementById(i).value.trim();
   S.sessions.push({id:uid(),formationId:g('s-f'),du:g('s-du'),au:g('s-au'),lieu:g('s-l'),client:g('s-c'),clientSiret:g('s-cs'),financeur:g('s-fi'),formateur:g('s-fo'),prix:g('s-p'),stagiaires:document.getElementById('s-s').value});sauver();rSessions()}
 let DOC_ATTENTE=null;
@@ -282,10 +285,13 @@ function mdHtml(t){const o=[];let ul=false,tb=false;const inl=x=>esc(x).replace(
     if(m=l.match(/^(#{1,3})\s+(.*)/)){fin();o.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`);return}
     if(m=l.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/)){if(tb)fin();if(!ul){o.push('<ul>');ul=true}o.push('<li>'+inl(m[1])+'</li>');return}
     fin();if(/^---+$/.test(l.trim()))o.push('<hr>');else if(l.trim())o.push('<p>'+inl(l)+'</p>')});fin();return o.join('')}
-function imprimerDoc(){const v=document.getElementById('d-r').value;if(!v)return alert('Préparez d’abord un document.');const c=S.centre;
-  const l1=[c.adresse,c.tel,c.email,c.site].filter(Boolean).join(' · '),l2=[c.siret&&'SIRET '+c.siret,c.nda&&'Déclaration d’activité n° '+c.nda,c.tva].filter(Boolean).join(' · ');
-  document.getElementById('impression').innerHTML=`<div class="entdoc">${c.logo?`<img src="${c.logo}" alt="">`:''}<div><b style="font-size:13pt">${esc(c.nom||'[RAISON SOCIALE]')}</b><br>${esc(l1)}<br>${esc(l2)}</div></div>`+mdHtml(v);
-  document.body.classList.add('doc');window.print();setTimeout(()=>document.body.classList.remove('doc'),500)}
+function enteteDoc(){const c=S.centre,l1=[c.adresse,c.tel,c.email,c.site].filter(Boolean).join(' · '),l2=[c.siret&&'SIRET '+c.siret,c.nda&&'Déclaration d\u2019activité n° '+c.nda].filter(Boolean).join(' · ');
+  return`<div class="entdoc">${c.logo?`<img src="${c.logo}" alt="">`:''}<div><b style="font-size:13pt">${esc(c.nom||'[RAISON SOCIALE]')}</b><br>${esc(l1)}<br>${esc(l2)}</div></div>`}
+function lancerImpression(html){document.getElementById('impression').innerHTML=enteteDoc()+html;document.body.classList.add('doc');window.print();setTimeout(()=>document.body.classList.remove('doc'),500)}
+let SIGS={};
+function signerDoc(q){if(!document.getElementById('d-r').value)return alert('Préparez d\u2019abord un document.');signer(q==='of'?'Signature de l\u2019organisme':'Signature du client ou du stagiaire',g=>{SIGS[q]=g;document.getElementById('d-sg').textContent=Object.keys(SIGS).length+' signature(s) apposée(s) sur ce document.'})}
+function imprimerDoc(){const v=document.getElementById('d-r').value;if(!v)return alert('Préparez d\u2019abord un document.');const b=(q,l)=>SIGS[q]?`<td style="width:50%"><b>${l}</b><br>${sigSvg(SIGS[q],220,80)}<br><span style="font-size:8.5pt">Signé à l'écran le ${new Date(SIGS[q].t).toLocaleString('fr-FR')}</span></td>`:'';
+  lancerImpression(mdHtml(v)+(SIGS.of||SIGS.cl?`<table><tr>${b('of','Pour l\u2019organisme')}${b('cl','Le client ou le stagiaire')}</tr></table><p style="font-size:8.5pt">Signatures électroniques simples, tracées à l'écran et horodatées.</p>`:''))}
 function chargerLogo(inp){const f=inp.files[0];if(!f)return;if(f.size>300000){alert('Logo trop lourd : choisissez une image de moins de 300 Ko.');inp.value='';return}
   const r=new FileReader();r.onload=()=>{S.centre.logo=r.result;sauver();rCentre()};r.readAsDataURL(f)}
 const SOURCES=[["Réglementaire — indicateur 23",[["Légifrance","https://www.legifrance.gouv.fr/"],["Ministère du Travail","https://travail-emploi.gouv.fr/"],["France compétences","https://www.francecompetences.fr/"],["Mon Compte Formation — espace organismes (EDOF)","https://www.of.moncompteformation.gouv.fr/"],["Mon Activité Formation (déclaration d'activité, BPF)","https://www.monactiviteformation.emploi.gouv.fr/"],["CNIL","https://www.cnil.fr/fr"],["Centre Inffo","https://www.centre-inffo.fr/"]]],
@@ -293,6 +299,110 @@ const SOURCES=[["Réglementaire — indicateur 23",[["Légifrance","https://www.
 ["OPCO — suivez celui de vos clients",[["AKTO","https://www.akto.fr/"],["Atlas","https://www.opco-atlas.fr/"],["OPCO EP","https://www.opcoep.fr/"],["L'Opcommerce","https://www.lopcommerce.com/"],["Constructys","https://www.constructys.fr/"],["Ocapiat","https://www.ocapiat.fr/"],["OPCO 2i","https://www.opco2i.fr/"],["Afdas","https://www.afdas.com/"],["OPCO Santé","https://www.opco-sante.fr/"],["OPCO Mobilités","https://www.opcomobilites.fr/"],["Uniformation","https://www.uniformation.fr/"]]],
 ["Pédagogie et technologies — indicateur 25",[["Centre Inffo","https://www.centre-inffo.fr/"],["FFFOD — formation à distance","https://www.fffod.org/"]]],
 ["Handicap — indicateur 26",[["Agefiph","https://www.agefiph.fr/"],["FIPHFP","https://www.fiphfp.fr/"],["Mon Parcours Handicap","https://www.monparcourshandicap.gouv.fr/"]]]];
+
+/* ---------- Signature tracée, émargement numérique ---------- */
+function sigSvg(g,w=150,h=54){if(!g||!g.pts)return'';return`<svg viewBox="0 0 500 180" width="${w}" height="${h}" style="vertical-align:middle">${g.pts.map(t=>`<polyline points="${t.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`}
+function signer(titre,cb){const o=document.createElement('div');o.className='modal';o.innerHTML=`<div class="card" style="max-width:560px;width:94%"><h2>${esc(titre)}</h2><p class="note">Signez dans le cadre, au doigt ou à la souris.</p><canvas width="500" height="180" style="width:100%;border:2px dashed #9aa8b5;border-radius:10px;touch-action:none;background:#fff"></canvas><p><button class="pri">Valider</button> <button>Effacer</button> <button>Annuler</button></p></div>`;document.body.append(o);
+  const c=o.querySelector('canvas'),x=c.getContext('2d'),P=[];let cur=null;x.lineWidth=3;x.lineCap='round';
+  const pos=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)*500/r.width),Math.round((e.clientY-r.top)*180/r.height)]};
+  c.onpointerdown=e=>{cur=[pos(e)];P.push(cur);try{c.setPointerCapture(e.pointerId)}catch(_){}};
+  c.onpointermove=e=>{if(!cur)return;const q=pos(e),a=cur[cur.length-1];x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(q[0],q[1]);x.stroke();cur.push(q)};
+  c.onpointerup=c.onpointercancel=()=>{cur=null};
+  const [ok,ef,an]=o.querySelectorAll('button');ok.onclick=()=>{if(P.reduce((n,t)=>n+t.length,0)<8)return alert('Signature trop courte : recommencez.');o.remove();cb({pts:P,t:new Date().toISOString()})};
+  ef.onclick=()=>{P.length=0;x.clearRect(0,0,500,180)};an.onclick=()=>o.remove()}
+let EMARG=null;
+function joursSession(s){const o=[];if(!s.du)return o;let d=new Date(s.du+'T00:00:00Z');const f=new Date((s.au||s.du)+'T00:00:00Z');for(let i=0;i<31&&d<=f;i++){o.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5)}return o}
+const signataires=s=>[...stag(s),...(s.formateur?['Formateur : '+s.formateur]:[])];
+function tableEmarg(s,impr){const E=S.emargements[s.id]||{},J=joursSession(s);
+  return`<table><tr><th>Nom</th>${J.map(j=>`<th>${fr(j)}<br>matin</th><th>${fr(j)}<br>après-midi</th>`).join('')}</tr>${signataires(s).map((n,a)=>`<tr><td>${esc(n)}</td>${J.map(j=>['M','A'].map(d=>{const g=E[j+'|'+d+'|'+n];return`<td>${g?sigSvg(g,110,40)+`<div class="note" style="font-size:8pt">${new Date(g.t).toLocaleString('fr-FR')}</div>`:(impr?'':`<button class="sm" onclick="signerEmarg('${s.id}',${a},'${j}','${d}')">Signer</button>`)}</td>`}).join('')).join('')}</tr>`).join('')}</table>`}
+function blocEmarg(){const s=S.sessions.find(x=>x.id===EMARG);if(!s)return'';const f=S.formations.find(q=>q.id===s.formationId)||{};
+  if(!joursSession(s).length||!signataires(s).length)return`<div class="card" id="emarg" style="margin-top:14px"><h2>Émargement numérique</h2><p>Indiquez les dates et les stagiaires de la session pour ouvrir la feuille.</p></div>`;
+  return`<div class="card" id="emarg" style="margin-top:14px"><h2>Émargement numérique — ${esc(f.intitule||'')}</h2><p class="note">Chaque personne signe à l'écran, par demi-journée. La date et l'heure sont enregistrées avec la signature, qui ne peut plus être modifiée ensuite. C'est une signature électronique simple : vérifiez auprès de votre financeur qu'il l'accepte comme preuve de présence.</p>
+   <div class="wrap">${tableEmarg(s)}</div><p><button class="pri" onclick="imprimerEmarg('${s.id}')">Imprimer / PDF</button> <button onclick="EMARG=null;rSessions()">Fermer</button></p></div>`}
+function signerEmarg(sid,a,j,d){const s=S.sessions.find(x=>x.id===sid),n=signataires(s)[a];signer(n+' — '+fr(j)+' '+(d==='M'?'matin':'après-midi'),g=>{(S.emargements[sid]=S.emargements[sid]||{})[j+'|'+d+'|'+n]=g;sauver();rSessions();document.getElementById('emarg')?.scrollIntoView()})}
+function imprimerEmarg(sid){const s=S.sessions.find(x=>x.id===sid),f=S.formations.find(q=>q.id===s.formationId)||{};
+  lancerImpression(`<h1>Feuille d'émargement</h1><p><b>${esc(f.intitule||'')}</b> — ${esc(f.duree||'')} heures<br>Du ${fr(s.du)} au ${fr(s.au)} — ${esc(s.lieu||'')}<br>Client : ${esc(s.client||'')}</p>${tableEmarg(s,true)}<p style="font-size:9pt">Signatures tracées à l'écran et horodatées à la saisie. Document édité le ${new Date().toLocaleString('fr-FR')}.</p>`)}
+
+/* ---------- Facturation ---------- */
+const nb=v=>{const n=parseFloat(String(v??'').replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isNaN(n)?0:n};
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const ttc=f=>f.ht*(1+f.tva/100);
+function prefFact(){const s=S.sessions.find(x=>x.id===document.getElementById('fa-s').value);if(!s)return;const f=S.formations.find(q=>q.id===s.formationId)||{};
+  document.getElementById('fa-d').value=s.client||'';document.getElementById('fa-l').value='Formation « '+(f.intitule||'')+' » — '+(f.duree||'[À COMPLÉTER]')+' heures — du '+fr(s.du)+' au '+fr(s.au)+' — '+stag(s).length+' stagiaire(s) : '+stag(s).join(', ');document.getElementById('fa-h').value=nb(s.prix||f.prix)||''}
+function rFacturation(){const auj=new Date().toISOString().slice(0,10),ech=new Date(Date.now()+30*864e5).toISOString().slice(0,10),an=auj.slice(0,4),L=[...S.factures].reverse();
+  const tot=S.factures.filter(f=>f.date.startsWith(an)).reduce((t,f)=>t+f.ht,0),enc=S.factures.filter(f=>f.statut==='payée'&&(f.paye||'').startsWith(an)).reduce((t,f)=>t+ttc(f),0);
+  document.getElementById('t-facturation').innerHTML=`<div class="card"><h2>Nouvelle facture</h2><div class="row">
+    <div><label>Session</label><select id="fa-s" onchange="prefFact()"><option value="">— hors session —</option>${S.sessions.map(x=>{const f=S.formations.find(q=>q.id===x.formationId)||{};return`<option value="${x.id}">${esc((f.intitule||'?')+' · '+fr(x.du)+' · '+(x.client||''))}</option>`}).join('')}</select></div>
+    <div><label>Facturer à (client ou financeur)</label><input id="fa-d"></div><div><label>Date</label><input id="fa-da" type="date" value="${auj}"></div><div><label>Échéance</label><input id="fa-e" type="date" value="${ech}"></div></div>
+   <label>Adresse et SIRET du destinataire</label><input id="fa-a"><label>Désignation</label><textarea id="fa-l"></textarea>
+   <div class="row"><div><label>Montant hors taxe</label><input id="fa-h" inputmode="decimal"></div><div><label>TVA</label><select id="fa-t"><option value="0">Exonérée (0 %)</option><option value="20">20 %</option></select></div><div><label>Conditions de paiement</label><input id="fa-c" value="Paiement à réception par virement"></div></div>
+   <p><button class="pri" onclick="creerFacture()">Créer la facture</button></p>
+   <p class="note">Le numéro est attribué automatiquement, sans trou. Une facture créée ne se supprime pas : on l'annule par un avoir. Les factures sont éditées en PDF ; quand l'émission de factures électroniques devient obligatoire pour votre entreprise, elle passe par une plateforme agréée, que cet outil ne remplace pas.</p></div>
+  <div class="card" style="margin-top:14px"><b>${an} : ${eur(tot)} facturés hors taxe · ${eur(enc)} encaissés</b> <button class="sm" onclick="exporterFactures()">Exporter pour le comptable (CSV)</button></div>
+  <div class="wrap" style="margin-top:14px"><table><tr><th>N°</th><th>Date</th><th>Destinataire</th><th>HT</th><th>TTC</th><th>Statut</th><th></th></tr>
+  ${L.length?L.map(f=>{const x=S.factures.indexOf(f);return`<tr><td><b>${esc(f.num)}</b></td><td>${fr(f.date)}</td><td>${esc(f.dest)}<div class="note">${esc(f.lib).slice(0,90)}</div></td><td>${eur(f.ht)}</td><td>${eur(ttc(f))}</td>
+   <td>${f.type==='avoir'?'avoir':`<select onchange="S.factures[${x}].statut=this.value;S.factures[${x}].paye=this.value==='payée'?new Date().toISOString().slice(0,10):'';sauver();rFacturation()">${['émise','payée','annulée par avoir'].map(z=>`<option ${z===f.statut?'selected':''}>${z}</option>`).join('')}</select>${f.paye?`<div class="note">le ${fr(f.paye)}</div>`:''}`}</td>
+   <td><button class="sm" onclick="imprimerFacture(${x})">Imprimer / PDF</button>${f.type==='avoir'||f.statut==='annulée par avoir'?'':` <button class="sm" onclick="creerAvoir(${x})">Avoir</button>`}</td></tr>`}).join(''):'<tr><td colspan="7" class="note">Aucune facture.</td></tr>'}</table></div>`}
+function numero(pref,date){const k=pref+date.slice(0,4);S.numFact[k]=(S.numFact[k]||0)+1;return pref+'-'+date.slice(0,4)+'-'+String(S.numFact[k]).padStart(4,'0')}
+function creerFacture(){const g=i=>document.getElementById(i).value.trim(),ht=nb(g('fa-h'));if(!g('fa-d')||!g('fa-l')||!ht||!g('fa-da'))return alert('Indiquez le destinataire, la désignation, le montant et la date.');
+  S.factures.push({id:uid(),type:'facture',num:numero('F',g('fa-da')),date:g('fa-da'),echeance:g('fa-e'),sessionId:g('fa-s'),dest:g('fa-d'),adresse:g('fa-a'),lib:g('fa-l'),ht,tva:+g('fa-t'),cond:g('fa-c'),statut:'émise',paye:''});sauver();rFacturation()}
+function creerAvoir(x){const f=S.factures[x];if(!confirm('Créer un avoir qui annule la facture '+f.num+' ?'))return;const d=new Date().toISOString().slice(0,10);
+  S.factures.push({...f,id:uid(),type:'avoir',num:numero('AV',d),date:d,echeance:'',lib:'Avoir sur la facture '+f.num+' du '+fr(f.date)+' — '+f.lib,ht:-f.ht,statut:'avoir',paye:''});f.statut='annulée par avoir';sauver();rFacturation()}
+function imprimerFacture(x){const f=S.factures[x],c=S.centre,tva=f.ht*f.tva/100;
+  lancerImpression(`<h1>${f.type==='avoir'?'Avoir':'Facture'} n° ${esc(f.num)}</h1><p>Date : ${fr(f.date)}${f.echeance?' — Échéance : '+fr(f.echeance):''}</p>
+   <p><b>Destinataire</b><br>${esc(f.dest)}<br>${esc(f.adresse||'[À COMPLÉTER : adresse et SIRET du destinataire]')}</p>
+   <table><tr><th>Désignation</th><th>Montant hors taxe</th></tr><tr><td>${esc(f.lib)}</td><td>${eur(f.ht)}</td></tr>
+   <tr><td style="text-align:right">TVA ${f.tva} %</td><td>${eur(tva)}</td></tr><tr><td style="text-align:right"><b>Total à payer</b></td><td><b>${eur(f.ht+tva)}</b></td></tr></table>
+   <p>${f.tva===0?esc(c.tva||'[À COMPLÉTER : mention d\u2019exonération de TVA applicable à votre organisme]'):''}</p>
+   <p>${esc(f.cond||'')}</p><p style="font-size:9.5pt">En cas de retard de paiement : pénalités au taux de ${esc(c.penalites||'[À COMPLÉTER]')} et, pour les clients professionnels, indemnité forfaitaire pour frais de recouvrement de 40 €.</p>
+   <p style="font-size:9.5pt">${esc(c.nom||'')}${c.representant?' — représenté par '+esc(c.representant):''}</p>`)}
+function exporterFactures(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',l=[['numero','type','date','echeance','destinataire','designation','ht','taux_tva','tva','ttc','statut','date_paiement'].join(';'),...S.factures.map(f=>[f.num,f.type,f.date,f.echeance,f.dest,f.lib,f.ht.toFixed(2),f.tva,(f.ht*f.tva/100).toFixed(2),ttc(f).toFixed(2),f.statut,f.paye].map(q).join(';'))];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.join('\r\n')],{type:'text/csv'}));a.download='factures-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)}
+
+/* ---------- E-learning ---------- */
+let COURS_F='';
+function lireQuiz(t){const Q=[];let c=null;(t||'').split('\n').forEach(l=>{l=l.trim();let m;if(m=l.match(/^Q\s*[:.)-]\s*(.+)/i)){c={q:m[1],choix:[],bonne:0};Q.push(c)}else if(c&&(m=l.match(/^([*-])\s*(.+)/))){if(m[1]==='*')c.bonne=c.choix.length;c.choix.push(m[2])}});return Q.filter(q=>q.choix.length>1)}
+const ecrireQuiz=Q=>(Q||[]).map(q=>'Q: '+q.q+'\n'+q.choix.map((c,i)=>(i===q.bonne?'* ':'- ')+c).join('\n')).join('\n\n');
+function rElearning(){const el=document.getElementById('t-elearning');if(!S.formations.length){el.innerHTML='<div class="card"><h2>E-learning</h2><p>Ajoutez d\u2019abord une formation dans l\u2019onglet « Formations ».</p></div>';return}
+  if(!S.formations.some(f=>f.id===COURS_F))COURS_F=S.formations[0].id;const M=(S.cours[COURS_F]=S.cours[COURS_F]||[]),R=S.resultats.filter(r=>r.formationId===COURS_F);
+  el.innerHTML=`<div class="card"><h2>Cours en ligne</h2><div class="row"><div><label>Formation</label><select onchange="COURS_F=this.value;rElearning()">${S.formations.map(f=>`<option value="${f.id}" ${f.id===COURS_F?'selected':''}>${esc(f.intitule)}</option>`).join('')}</select></div></div>
+   <p class="note">Composez les modules, puis publiez : vous obtenez un fichier de cours à votre logo, à envoyer aux stagiaires ou à déposer sur votre site. Le stagiaire suit les modules, répond aux quiz, puis vous renvoie son fichier de résultat : temps passé, scores, dates.</p>
+   <p><button class="pri" onclick="S.cours[COURS_F].push({titre:'',contenu:'',video:'',quiz:[]});sauver();rElearning()">Ajouter un module</button> <button onclick="publierCours()" ${M.length?'':'disabled'}>Publier le cours</button></p></div>
+  ${M.map((m,x)=>`<div class="card" style="margin-top:14px"><h2>Module ${x+1}</h2><div class="row"><div><label>Titre</label><input value="${esc(m.titre)}" onchange="S.cours[COURS_F][${x}].titre=this.value;sauver()"></div><div><label>Lien vidéo (facultatif)</label><input value="${esc(m.video)}" placeholder="https://" onchange="S.cours[COURS_F][${x}].video=this.value;sauver()"></div></div>
+   <label>Contenu du module</label><textarea style="min-height:140px" onchange="S.cours[COURS_F][${x}].contenu=this.value;sauver()">${esc(m.contenu)}</textarea>
+   <label>Quiz — une question par bloc : « Q: … », puis une réponse par ligne, la bonne précédée de « * », les autres de « - »</label><textarea style="min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:13px" onchange="S.cours[COURS_F][${x}].quiz=lireQuiz(this.value);sauver();rElearning()">${esc(ecrireQuiz(m.quiz))}</textarea>
+   <p><span class="note">${m.quiz.length} question(s) reconnue(s).</span> <button class="sm" onclick="genererModule(${x},this)" ${iaDispo()?'':'hidden'}>Rédiger ce module avec l'IA</button> <button class="sm" onclick="if(confirm('Supprimer ce module ?')){S.cours[COURS_F].splice(${x},1);sauver();rElearning()}">Supprimer</button></p></div>`).join('')}
+  <div class="card" style="margin-top:14px"><h2>Résultats des stagiaires</h2><p><button onclick="document.getElementById('res-i').click()">Importer un fichier de résultat</button><input id="res-i" type="file" accept=".json" multiple hidden onchange="importerResultats(this)"></p>
+   <div class="wrap"><table><tr><th>Stagiaire</th><th>Terminé le</th><th>Temps passé</th><th>Score</th><th>Modules suivis</th></tr>${R.length?R.map(r=>`<tr><td>${esc(r.nom)}</td><td>${r.fin?new Date(r.fin).toLocaleString('fr-FR'):'en cours'}</td><td>${Math.round(r.secondes/60)} min</td><td>${r.score===null?'—':r.score+' %'}</td><td>${r.modules.filter(m=>m.vu).length} / ${r.modules.length}</td></tr>`).join(''):'<tr><td colspan="5" class="note">Aucun résultat importé.</td></tr>'}</table></div>
+   <p class="note">Ces résultats sont déclarés par le poste du stagiaire. Pour l'indicateur 19, joignez-y vos échanges et les travaux rendus : c'est l'ensemble qui prouve le suivi.</p></div>`}
+async function genererModule(x,b){const f=S.formations.find(q=>q.id===COURS_F),m=S.cours[COURS_F][x];if(!m.titre)return alert('Donnez d\u2019abord un titre au module.');b.disabled=true;b.textContent='Rédaction en cours…';
+  try{const r=await demanderAgent('pedagogie','Rédige le module « '+m.titre+' » de la formation « '+f.intitule+' » (public : '+(f.public||'non précisé')+' ; objectifs : '+(f.objectifs||'non précisés').replace(/\n/g,' ; ')+').\nRéponds uniquement par un objet JSON : {"contenu":"cours clair de 300 à 500 mots, en texte simple avec des paragraphes","quiz":[{"q":"question","choix":["a","b","c"],"bonne":0}]} avec 4 questions. N\u2019invente ni chiffre ni règle : en cas de doute, écris [À VÉRIFIER].');
+    const j=JSON.parse(r.slice(r.indexOf('{'),r.lastIndexOf('}')+1));m.contenu=j.contenu||m.contenu;if(Array.isArray(j.quiz))m.quiz=j.quiz.filter(q=>q.q&&Array.isArray(q.choix)&&q.choix.length>1).map(q=>({q:String(q.q),choix:q.choix.map(String),bonne:Math.max(0,Math.min(q.choix.length-1,+q.bonne||0))}));sauver();rElearning()}
+  catch(e){alert('La rédaction a échoué : '+e.message);b.disabled=false;b.textContent='Rédiger ce module avec l\u2019IA'}}
+function importerResultats(inp){Promise.all([...inp.files].map(f=>f.text())).then(T=>{let n=0;T.forEach(t=>{try{const r=JSON.parse(t);if(r.type!=='resultat-pilote-of'||!r.nom)return;const i=S.resultats.findIndex(z=>z.formationId===r.formationId&&z.nom===r.nom);if(i>=0)S.resultats[i]=r;else S.resultats.push(r);n++}catch(e){}});sauver();rElearning();alert(n+' résultat(s) importé(s).')});inp.value=''}
+function publierCours(){const f=S.formations.find(q=>q.id===COURS_F),c=S.centre,D={centre:{nom:c.nom,logo:c.logo,couleur:c.couleur||'#0f766e',email:c.email},formation:{id:f.id,intitule:f.intitule,duree:f.duree,objectifs:f.objectifs},modules:S.cours[COURS_F],edite:new Date().toISOString()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([PAGE_COURS.replace('/*DONNEES*/null',()=>JSON.stringify(D).replace(/</g,'\\u003c'))],{type:'text/html'}));a.download='cours-'+slug(f.intitule)+'.html';a.click();URL.revokeObjectURL(a.href)}
+const PAGE_COURS=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cours</title><style>
+body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1b2530;background:#f5f7f8}header{background:#1b2530;color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center}header img{height:44px;background:#fff;border-radius:8px;padding:3px}
+main{max-width:780px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid #dfe5ea;border-radius:12px;padding:20px;margin-bottom:16px}button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid #cfd8df;background:#fff;cursor:pointer}button.pri{color:#fff;border:0}
+input{font:inherit;padding:8px;border:1px solid #cfd8df;border-radius:8px;width:100%;box-sizing:border-box}.q{margin:14px 0}.q label{display:block;padding:6px 0}.bar{height:8px;background:#e6ebef;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}.note{color:#5d6b7a;font-size:14px}p{white-space:pre-wrap}
+@media print{header,button,.noprint{display:none}}</style></head><body><header><img id="lg" alt="" hidden><div><b id="org"></b><br><span id="tit"></span></div></header><main id="m"></main>
+<script>
+const D=/*DONNEES*/null,K='cours-'+D.formation.id,C=D.centre.couleur,e=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let E={nom:'',debut:'',fin:'',secondes:0,etape:0,modules:D.modules.map(()=>({vu:false,bonnes:null,total:0,secondes:0}))};try{const z=JSON.parse(localStorage.getItem(K));if(z&&z.modules.length===D.modules.length)E=z}catch(x){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(E))}catch(x){}};if(D.centre.logo){lg.src=D.centre.logo;lg.hidden=false}org.textContent=D.centre.nom||'';tit.textContent=D.formation.intitule;document.title=D.formation.intitule;
+setInterval(()=>{if(document.hidden||!E.nom||E.fin)return;E.secondes++;if(E.etape<D.modules.length)E.modules[E.etape].secondes++;if(E.secondes%10===0)sv()},1000);
+function score(){const t=E.modules.reduce((a,m)=>a+m.total,0),b=E.modules.reduce((a,m)=>a+(m.bonnes||0),0);return t?Math.round(100*b/t):null}
+function aff(){const m=document.getElementById('m');
+ if(!E.nom){m.innerHTML='<div class="card"><h2>Bienvenue</h2><p>'+e(D.formation.objectifs||'')+'</p><p>Votre nom et prénom :</p><input id="n"><p><button class="pri" style="background:'+C+'" onclick="go()">Commencer</button></p><p class="note">Votre progression est enregistrée sur cet appareil.</p></div>';return}
+ const n=D.modules.length,p=Math.round(100*E.modules.filter(x=>x.vu).length/n),bar='<div class="bar"><i style="width:'+p+'%;background:'+C+'"></i></div><p class="note">'+e(E.nom)+' · '+p+' % · '+Math.round(E.secondes/60)+' min</p>';
+ if(E.etape>=n){const s=score();m.innerHTML=bar+'<div class="card"><h2>Formation terminée</h2><p><b>'+e(E.nom)+'</b> a suivi « '+e(D.formation.intitule)+' ».</p><p>Modules suivis : '+n+' / '+n+'<br>Temps passé : '+Math.round(E.secondes/60)+' minutes<br>'+(s===null?'':'Score aux quiz : '+s+' %<br>')+'Du '+new Date(E.debut).toLocaleString('fr-FR')+' au '+new Date(E.fin).toLocaleString('fr-FR')+'</p><p class="noprint"><button class="pri" style="background:'+C+'" onclick="res()">Télécharger mon résultat</button> <button onclick="print()">Imprimer cette attestation de suivi</button></p><p class="note noprint">Envoyez le fichier de résultat à votre organisme de formation'+(D.centre.email?' : '+e(D.centre.email):'')+'.</p></div>';return}
+ const x=D.modules[E.etape],st=E.modules[E.etape];m.innerHTML=bar+'<div class="card"><h2>Module '+(E.etape+1)+' / '+n+' — '+e(x.titre)+'</h2>'+(/^https?:\\/\\//.test(x.video||'')?'<p><a href="'+e(x.video)+'" target="_blank" rel="noopener">Voir la vidéo du module</a></p>':'')+'<p>'+e(x.contenu)+'</p></div>'+(x.quiz.length?'<div class="card"><h2>Quiz</h2>'+x.quiz.map((q,i)=>'<div class="q"><b>'+e(q.q)+'</b>'+q.choix.map((c,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'" style="width:auto"> '+e(c)+'</label>').join('')+'</div>').join('')+'</div>':'')+'<p><button class="pri" style="background:'+C+'" onclick="val()">'+(x.quiz.length?'Valider mes réponses':'Module suivant')+'</button> <span id="r" class="note"></span></p>'}
+function go(){const v=document.getElementById('n').value.trim();if(v.length<3)return;E.nom=v;E.debut=new Date().toISOString();sv();aff()}
+function val(){const x=D.modules[E.etape],st=E.modules[E.etape];if(x.quiz.length){let b=0;for(let i=0;i<x.quiz.length;i++){const c=document.querySelector('input[name=q'+i+']:checked');if(!c){document.getElementById('r').textContent='Répondez à toutes les questions.';return}if(+c.value===x.quiz[i].bonne)b++}st.bonnes=b;st.total=x.quiz.length}st.vu=true;E.etape++;if(E.etape>=D.modules.length)E.fin=new Date().toISOString();sv();scrollTo(0,0);aff()}
+function res(){const o={type:'resultat-pilote-of',formationId:D.formation.id,formation:D.formation.intitule,nom:E.nom,debut:E.debut,fin:E.fin,secondes:E.secondes,score:score(),modules:E.modules.map((m,i)=>({titre:D.modules[i].titre,...m}))},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='resultat-'+E.nom.replace(/[^a-zA-Z0-9]+/g,'-')+'.json';a.click()}
+aff();
+<\/script></body></html>`;
 
 /* ---------- Documents ---------- */
 const NOMS={'convention-formation':'Convention de formation','contrat-formation-professionnelle':'Contrat de formation (particulier)','programme-formation':'Programme de formation','devis':'Devis','convocation':'Convocation','feuille-emargement':'Feuille d’émargement','certificat-realisation':'Certificat de réalisation','questionnaire-analyse-besoin':'Questionnaire d’analyse du besoin','questionnaire-positionnement':'Questionnaire de positionnement','questionnaire-satisfaction':'Questionnaire de satisfaction','evaluations':'Évaluations des acquis','cgv':'Conditions générales de vente','reglement-interieur':'Règlement intérieur'};
@@ -305,10 +415,11 @@ function rDocuments(){const cles=[...Object.keys(NOMS).filter(k=>MODELES[k]),...
    <p><button onclick="preparer()">Préparer le modèle</button> <button class="pri" id="d-b" onclick="redigerIA()" ${iaDispo()?'':'hidden'}>Rédiger avec l'IA</button></p>
    <p class="note">${iaDispo()?'« Rédiger avec l\u2019IA » remplit le modèle à partir de vos informations. ':'Aucune clé API branchée (onglet « Mon centre ») : le modèle est préparé avec la fiche de votre centre et les données de la session. '}Ce qui n'est pas fourni reste marqué [À COMPLÉTER]. Rien n'est signé ni daté à votre place.</p></div>
   <div class="card" style="margin-top:14px"><h2>Document</h2><textarea id="d-r" style="min-height:420px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px" placeholder="Le document apparaît ici. Vous pouvez le corriger avant de le copier."></textarea>
+   <p><button onclick="signerDoc('of')">Signer pour l'organisme</button> <button onclick="signerDoc('cl')">Faire signer le client ou le stagiaire</button> <span id="d-sg" class="note"></span></p>
    <p><button class="pri" onclick="imprimerDoc()">Imprimer / PDF avec mon logo</button> <button onclick="copierDoc()">Copier</button> <button onclick="telechargerDoc()">Télécharger</button></p>
    <p class="note">Relisez toujours avant envoi : dates, durées, prix et noms doivent être identiques sur le programme, le devis, la convention et les émargements.</p></div>`;
   if(DOC_ATTENTE){const a=DOC_ATTENTE;DOC_ATTENTE=null;document.getElementById('d-m').value=a.modele;document.getElementById('d-s').value=a.sid||'';preparer(a.fid)}}
-function preparer(fid){const c=S.centre,k=document.getElementById('d-m').value,sid=document.getElementById('d-s').value,ds=dossier(sid,fid),se=S.sessions.find(x=>x.id===sid),fo=S.formations.find(x=>x.id===(se?se.formationId:fid));let t=MODELES[k]||'';
+function preparer(fid){SIGS={};const sg=document.getElementById('d-sg');if(sg)sg.textContent='';const c=S.centre,k=document.getElementById('d-m').value,sid=document.getElementById('d-s').value,ds=dossier(sid,fid),se=S.sessions.find(x=>x.id===sid),fo=S.formations.find(x=>x.id===(se?se.formationId:fid));let t=MODELES[k]||'';
   if(se&&se.client)t=t.split('[RAISON SOCIALE CLIENT]').join(se.client);if(fo)t=t.split('[intitulé exact — identique au programme]').join(fo.intitule);if(c.tva)t=t.split('[régime TVA]').join(c.tva);
   if(c.nom)t=t.split('[RAISON SOCIALE]').join(c.nom);if(c.siret)t=t.split('SIRET [SIRET]').join('SIRET '+c.siret);if(c.nda)t=t.split('[NDA]').join(c.nda);
   const i=document.getElementById('d-i').value.trim();document.getElementById('d-r').value=t+(ds?'\n\n---\n**Données du dossier à reporter et à vérifier**\n'+ds:'')+(i?'\n\n---\nInformations à reporter :\n'+i:'')}
@@ -379,7 +490,7 @@ function rCentre(){const c=S.centre,f=(k,l,t='text')=>`<div><label>${l}</label><
   <div class="card" style="margin-top:14px"><h2>Votre identité — logo, couleur, coordonnées</h2><p class="note">Votre logo et vos coordonnées apparaissent en tête du tableau de bord et de chaque document imprimé.</p>
    <div class="row"><div><label>Logo (PNG, JPG ou SVG, moins de 300 Ko)</label><input type="file" accept="image/*" onchange="chargerLogo(this)">${c.logo?` <button class="sm" onclick="S.centre.logo='';sauver();rCentre()">Retirer le logo</button>`:''}</div>
     <div><label>Couleur principale</label><input type="color" value="${esc(c.couleur||'#0f766e')}" onchange="S.centre.couleur=this.value;sauver()"></div>${f('representant','Représentant légal')}${f('referent','Référent handicap')}</div>
-   <div class="row">${f('adresse','Adresse')}${f('tel','Téléphone')}${f('email','E-mail')}${f('site','Site web')}${f('tva','Mention TVA (ex. exonération art. 261-4-4° a du CGI)')}</div></div>
+   <div class="row">${f('adresse','Adresse')}${f('tel','Téléphone')}${f('email','E-mail')}${f('site','Site web')}${f('tva','Mention TVA (ex. exonération art. 261-4-4° a du CGI)')}${f('penalites','Taux des pénalités de retard (factures)')}</div></div>
   <div class="card" style="margin-top:14px"><h2>Périmètre — décide des indicateurs applicables</h2>
    <div class="checks">${[['AFC','Actions de formation'],['CBC','Bilans de compétences'],['VAE','VAE'],['CFA','Apprentissage (CFA)']].map(([k,l])=>`<label><input type="checkbox" ${c.cats.includes(k)?'checked':''} onchange="cat('${k}',this.checked)"> ${l}</label>`).join('')}</div>
    <div class="checks">${ck('cert','Prestations menant à une certification professionnelle (RNCP / RS)')}${ck('alt','Formations en alternance')}${ck('fest','Formation en situation de travail (AFEST…)')}${ck('st','Recours à la sous-traitance ou au portage salarial')}</div></div>
@@ -400,7 +511,7 @@ function exporter(){const b=new Blob([JSON.stringify(S,null,2)],{type:'applicati
   a.download='tableau-de-bord-qualiopi-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.centre)throw 0;const v=vide();S={...v,...d,centre:{...v.centre,...d.centre}};sauver();aller('synthese')}catch(e){alert('Ce fichier n\u2019est pas une sauvegarde du tableau de bord.')}});inp.value=''}
 
-const RENDU={formations:rFormations,sessions:rSessions,documents:rDocuments,synthese:rSynthese,indicateurs:rIndicateurs,actions:rActions,veille:rVeille,agents:()=>{sonderAPI().then(rAgents)},centre:rCentre};
+const RENDU={facturation:rFacturation,elearning:rElearning,formations:rFormations,sessions:rSessions,documents:rDocuments,synthese:rSynthese,indicateurs:rIndicateurs,actions:rActions,veille:rVeille,agents:()=>{sonderAPI().then(rAgents)},centre:rCentre};
 document.getElementById('nav').innerHTML=ONGLETS.map(([i,l])=>`<button data-t="${i}" onclick="aller('${i}')">${l}</button>`).join('');
 entete();sonderAPI().then(()=>aller(S.centre.nom?'synthese':'centre'));
 </script>

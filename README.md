@@ -4,7 +4,7 @@
 
 <p align="center">
 Le logiciel libre des organismes de formation français.<br>
-Qualiopi à 33 indicateurs · formations et sessions · documents · CPF / OPCO · BPF · veille · agents IA<br>
+Qualiopi à 33 indicateurs · formations et sessions · documents · facturation · émargement numérique · e-learning · veille · agents IA<br>
 <b>Gratuit. Licence MIT. Vos données restent chez vous.</b>
 </p>
 
@@ -57,6 +57,24 @@ Les indicateurs qui ne concernent pas votre centre passent seuls en « non appli
 ![Documents](docs/tableau-de-bord-documents.png)
 
 Vous écrivez ce que vous savez, l'IA remplit le modèle. Ce qui n'est pas fourni reste marqué « à compléter ». Rien n'est signé, daté ni inventé à votre place. Bouton « Tout le dossier » : les six documents d'une session d'un seul coup.
+
+### Facturation
+
+![Facturation](docs/tableau-de-bord-facturation.png)
+
+Une facture se crée depuis une session, déjà remplie. Numérotation automatique sans trou, avoirs, suivi des paiements, export pour le comptable.
+
+### Émargement et signature numériques
+
+![Émargement](docs/tableau-de-bord-emargement.png)
+
+Chaque stagiaire signe à l'écran, au doigt ou à la souris, par demi-journée. La date et l'heure sont enregistrées. Conventions et contrats se signent de la même façon.
+
+### E-learning
+
+![Cours vu par le stagiaire](docs/cours-stagiaire.png)
+
+Vous composez les modules et les quiz (l'IA peut les rédiger), vous publiez : le stagiaire reçoit un cours à votre logo, suit les modules, répond aux quiz et vous renvoie son résultat — temps passé, scores, dates.
 
 ### Onze agents, un par domaine
 
@@ -116,17 +134,17 @@ zip -r ../pilote-of.plugin . -x ".git/*" -x "docs/*" -x "video/*"
 
 Déposez `pilote-of.plugin` dans Claude et acceptez l'installation.
 
-## Ce que Pilote OF ne fait pas (encore)
+## Ce qu'il faut savoir
 
-Pour être clair avec vous :
+Pilote OF tient dans un fichier, sans serveur. C'est ce qui le rend gratuit et ce qui garde vos données chez vous. En contrepartie :
 
-- pas de plateforme e-learning ni d'espace en ligne pour les stagiaires ;
-- pas de signature électronique ni d'émargement numérique ;
-- pas de facturation ni d'export comptable intégrés (les skills comptables aident, ils ne facturent pas) ;
-- pas de travail à plusieurs sur le même fichier : un tableau de bord par poste, avec export et import ;
-- pas de dépôt automatique sur EDOF ou chez les OPCO.
+- **Signature et émargement** : ce sont des signatures électroniques simples, tracées à l'écran et horodatées. Vérifiez que votre financeur les accepte comme preuve de présence.
+- **Facturation** : les factures sont éditées en PDF, avec une numérotation continue et des avoirs. Quand l'émission de factures électroniques devient obligatoire pour votre entreprise, elle passe par une plateforme agréée, que Pilote OF ne remplace pas.
+- **E-learning** : le cours est un fichier que le stagiaire ouvre ; il vous renvoie son fichier de résultat. Il n'y a pas de plateforme en ligne qui suit les connexions en direct.
+- **Travail à plusieurs** : un tableau de bord par poste, avec export et import.
+- **Pas de dépôt automatique** sur EDOF ou chez les OPCO.
 
-Ce sont les prochains chantiers. Le projet est ouvert : proposez, corrigez, améliorez.
+Une version hébergée, avec comptes stagiaires et suivi en direct, est le prochain chantier. Le projet est ouvert : proposez, corrigez, améliorez.
 
 ## Les règles que l'outil s'impose
 
