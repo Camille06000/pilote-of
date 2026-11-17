@@ -24,6 +24,8 @@ Qualiopi à 33 indicateurs · formations et sessions · documents · facturation
 
 [![Voir la vidéo explicative](docs/video-apercu.jpg)](docs/pilote-of-video-explicative.mp4)
 
+**Installation en vidéo** (38 secondes, avec Pilo) : [docs/videos/pilote-of-installation-linkedin.mp4](docs/videos/pilote-of-installation-linkedin.mp4)
+
 Une vidéo par fonction, au format vertical : [tableau de bord](docs/videos/pilote-of-1-tableau-de-bord.mp4) · [agents](docs/videos/pilote-of-2-agents.mp4) · [veille](docs/videos/pilote-of-3-veille.mp4) · [contrôle croisé](docs/videos/pilote-of-4-controle-croise.mp4) · [SEO / GEO](docs/videos/pilote-of-5-seo-geo.mp4) · [documents](docs/videos/pilote-of-6-documents-ia.mp4)
 
 ## Pourquoi Pilote OF
@@ -38,7 +40,7 @@ Les logiciels du marché sont payants, par abonnement, et vos données sont chez
 
 ![Synthèse](docs/tableau-de-bord-synthese.png)
 
-Votre logo, votre couleur, vos coordonnées : ils s'affichent dans le tableau de bord et en tête de chaque document imprimé. Pilo, la mascotte, vous dit chaque jour par où commencer.
+Votre logo, votre couleur, vos coordonnées : ils s'affichent dans le tableau de bord et en tête de chaque document imprimé. Pilo, la mascotte, vous accompagne sur chaque écran : il regarde où vous en êtes et vous dit quoi faire ensuite. Il guide aussi vos stagiaires dans leurs cours.
 
 ### Formations, sessions, stagiaires
 
