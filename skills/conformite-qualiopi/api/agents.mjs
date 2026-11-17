@@ -4,6 +4,7 @@
 //
 //   node agents.mjs list
 //   node agents.mjs ask qualite "Que montrer pour l'indicateur 2 ?" [--fichier piece.txt]
+//   node agents.mjs doc convention-formation "Client X, 2 stagiaires, 14 h, 12-13/01/2027, 1 400 €"
 //   node agents.mjs veille            (télécharge les sources, résume ce qui a changé)
 //   node agents.mjs serve             (tableau de bord + agents sur http://localhost:8787)
 
@@ -136,6 +137,30 @@ async function demander(idAgent, question, { centre, etat, piece } = {}) {
   return appeler([{ role: 'system', content: systeme(a, c, etat) }, { role: 'user', content: contenu }]);
 }
 
+// ---------- Documents assistés ----------
+function modeles() {
+  const dir = path.join(RACINE, 'templates');
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.slice(0, -3)).sort();
+}
+
+async function rediger(modele, infos, centreSurcharge) {
+  if (!/^[a-z0-9-]+$/.test(modele) || !modeles().includes(modele)) throw new Error(`Modèle inconnu : ${modele}. Faites « node agents.mjs modeles ».`);
+  const centre = lireCentre(centreSurcharge);
+  const a = agents(centre).find((x) => x.id === 'administratif');
+  const trame = fs.readFileSync(path.join(RACINE, 'templates', modele + '.md'), 'utf8');
+  const consigne = `Rédige le document « ${modele} » en suivant le MODÈLE ci-dessous, à partir des INFORMATIONS fournies et de la fiche du centre.
+Règles : n'utilise que les informations données ; toute donnée absente reste [À COMPLÉTER] ; n'invente ni numéro, ni accord de financement, ni date, ni nom ; ne préremplis aucune signature ; un document créé aujourd'hui est daté d'aujourd'hui.
+Pour un questionnaire, adapte les questions au contenu réel de la formation décrite.
+Rends le document complet en Markdown, puis, après une ligne « --- », la liste « À compléter ou à vérifier avant envoi ».
+
+MODÈLE :
+${trame}
+
+INFORMATIONS :
+${String(infos || '(aucune information fournie)').slice(0, 20000)}`;
+  return appeler([{ role: 'system', content: systeme(a, centre) }, { role: 'user', content: consigne }]);
+}
+
 // ---------- Veille ----------
 const texteDe = (html) => html.replace(/<(script|style|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -211,6 +236,11 @@ function servir(port = +(process.env.PORT || 8787)) {
         if (!b.agent || !b.question) return json(res, 400, { erreur: 'agent et question requis' });
         return json(res, 200, { reponse: await demander(b.agent, String(b.question), { centre: b.centre, etat: b.etat }) });
       }
+      if (req.method === 'POST' && u.pathname === '/api/document') {
+        const b = await corps(req);
+        if (!b.modele) return json(res, 400, { erreur: 'modele requis' });
+        return json(res, 200, { document: await rediger(String(b.modele), b.infos, b.centre) });
+      }
       if (req.method === 'POST' && u.pathname === '/api/veille/run') { const b = await corps(req); return json(res, 200, await veille(b.centre)); }
       json(res, 404, { erreur: 'introuvable' });
     } catch (e) { json(res, 500, { erreur: e.message }); }
@@ -230,6 +260,11 @@ try {
     const reste = i >= 0 ? args.filter((_, k) => k !== i && k !== i + 1) : args;
     if (reste.length < 2) throw new Error('Usage : node agents.mjs ask <agent> "<question>" [--fichier piece.txt]');
     console.log(await demander(reste[0], reste.slice(1).join(' '), { piece }));
+  } else if (cmd === 'modeles') {
+    console.log(modeles().join('\n'));
+  } else if (cmd === 'doc') {
+    if (args.length < 2) throw new Error('Usage : node agents.mjs doc <modele> "<informations>"');
+    console.log(await rediger(args[0], args.slice(1).join(' ')));
   } else if (cmd === 'veille') {
     const r = await veille();
     console.log(r.rapport.join('\n'));
@@ -237,6 +272,6 @@ try {
   } else if (cmd === 'serve') {
     servir();
   } else {
-    console.log('Commandes : list | ask <agent> "<question>" [--fichier f] | veille | serve');
+    console.log('Commandes : list | ask <agent> "<question>" [--fichier f] | modeles | doc <modele> "<informations>" | veille | serve');
   }
 } catch (e) { console.error('Erreur : ' + e.message); process.exit(1); }

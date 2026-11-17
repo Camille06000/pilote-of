@@ -18,7 +18,7 @@ Les points de `rnq-2026-revision.md` viennent de sources secondaires : avant d'�
 | Demande | Faire |
 |---|---|
 | Audit blanc, indicateur, preuves, non-conformité, plan d'action | Agent `agents/01-qualite.md`. Si le plugin `formapilot-fr` est installé, utiliser ses skills (`audit-qualiopi`, `indicateur`, `preuves`, `non-conformite`, `plan-action`) en appliquant la révision 2026. |
-| Dossier, document à contrôler ou à générer | `agents/02-administratif.md` + modèles `templates/` (index : `templates/_index.md`). |
+| Dossier, document à contrôler ou à rédiger (convention, contrat, programme, devis, convocation, questionnaires d'analyse du besoin, de positionnement et de satisfaction, évaluations, certificat de réalisation…) | `agents/02-administratif.md` + modèles `templates/` (index : `templates/_index.md`). Partir du modèle, n'y mettre que les informations données, laisser `[À COMPLÉTER]` pour le reste, adapter les questions d'un questionnaire au contenu réel de la formation, finir par la liste « à compléter ou à vérifier avant envoi ». |
 | Programme, objectifs, évaluation, distanciel | `agents/03-pedagogie.md`. |
 | CPF, EDOF, OPCO, FAF | `agents/04-financement.md` + `knowledge/cpf-edof.md`, `knowledge/financeurs-opco.md`. |
 | Comptabilité, TVA, facture, FEC, BPF, contrôle | `agents/05-comptabilite.md` + `knowledge/compta-fiscal-of.md`. Déléguer aux skills `comptable`, `controleur-fiscal`, `commissaire-aux-comptes` du même plugin. |
@@ -38,7 +38,7 @@ Sur demande d'audit complet, ou dès que des pièces comptables et des dossiers 
 |---|---|---|---|---|
 
 ## Tableau de bord
-`dashboard/index.html` est un fichier unique, sans installation : fiche du centre, 33 indicateurs avec statut et preuve, plan d'action, journal de veille, échéances, synthèse des urgences. Les indicateurs hors périmètre passent seuls en N.A.
+`dashboard/index.html` est un fichier unique, sans installation : fiche du centre, 33 indicateurs avec statut et preuve, plan d'action, journal de veille, rédaction de documents à partir des 33 modèles (avec l'IA quand l'API est branchée), échéances, synthèse des urgences. Les indicateurs hors périmètre passent seuls en N.A.
 
 - L'utilisateur veut le tableau de bord : lui remettre une copie du fichier. S'il a déjà fourni des données, pré-remplir : dans la copie, remplacer `/*DONNEES_INITIALES*/null` par l'objet JSON (même structure que l'export : `centre`, `ind`, `actions`, `veille`). N'y mettre que des statuts établis sur pièces ; le reste reste « À vérifier ».
 - L'utilisateur fournit un export du tableau de bord (`tableau-de-bord-qualiopi-AAAA-MM-JJ.json`) : le lire, donner la synthèse (urgences, échéances à 90 jours, manquants, veille sans décision, actions en retard), puis une seule prochaine action.
@@ -51,6 +51,7 @@ Suivre `knowledge/veille-methode.md`. Avec accès web : chercher sur les sources
 `api/agents.mjs` (Node 18+, sans dépendance) fait tourner les mêmes agents hors de Claude :
 - `node agents.mjs list` — liste des agents, dont un agent métier par domaine du centre ;
 - `node agents.mjs ask <agent> "<question>" [--fichier piece.txt]` ;
+- `node agents.mjs modeles` puis `node agents.mjs doc <modele> "<informations>"` — rédige un document à partir d'un modèle ;
 - `node agents.mjs veille` — télécharge les sources de `sources-veille.json` et des domaines, résume ce qui a changé, écrit `data/veille.json` (entrées « à valider ») ;
 - `node agents.mjs serve` — tableau de bord + agents sur `http://localhost:8787`.
 

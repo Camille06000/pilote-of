@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pilote OF — vidéos par fonction (9:16)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f5f7f8;font-family:Inter,system-ui,sans-serif;color:#1b2530}
+.abs{position:absolute}.c{left:90px;right:90px;text-align:center}
+.h{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.mut{color:#5d6b7a}
+.card{background:#fff;border:3px solid #dfe5ea;border-radius:32px}
+.pill{display:inline-block;border-radius:60px;padding:10px 30px;font-weight:650;font-size:36px;white-space:nowrap}
+.ok{background:#e2f4f1;color:#0f766e}.warn{background:#fdf0d9;color:#b45309}.bad{background:#fde8e6;color:#b42318}.info{background:#e3ecfd;color:#1d4ed8}
+#chip{top:120px;font-size:38px;font-weight:650;color:#0f766e}
+#hook{top:640px;font-size:88px}
+#demo{inset:0}
+#end{top:1420px;font-size:56px;font-weight:700;line-height:1.2}
+#brand{top:1690px;font-size:64px}
+#brand span{color:#0f766e}
+</style></head><body>
+<div class="abs c" id="chip"></div>
+<div class="abs c h" id="hook"></div>
+<div class="abs" id="demo"></div>
+<div class="abs c" id="end"></div>
+<div class="abs c h" id="brand">Pilote <span>OF</span></div>
+<script>
+const DURATION=17; window.DURATION=DURATION;
+const V=+(new URLSearchParams(location.search).get('v')||1);
+const $=i=>document.getElementById(i);
+const sp=(t,w=16)=>t<=0?0:1-(1+w*t)*Math.exp(-w*t);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pos=(el,o,y=0,s=1)=>{el.style.opacity=o;el.style.transform=`translateY(${y}px) scale(${s})`};
+const entre=(el,t,t0,dy=70)=>{const p=sp(t-t0);pos(el,p,(1-p)*dy)};
+const D=$('demo');
+
+const VIDEOS={
+1:{chip:"Tableau de bord",hook:"33 indicateurs.<br>Où en êtes-vous&nbsp;?",end:"Chaque indicateur, sa preuve, son statut.",
+  build(){const R=[[1,"Information du public","Conforme","ok"],[2,"Résultats publiés","Manquant","bad"],[12,"Ruptures de parcours","À sécuriser","warn"],[19,"Suivi à distance","À sécuriser","warn"],[27,"Sous-traitance","Conforme","ok"]];
+    D.innerHTML=`<div class="abs card" id="k1" style="left:90px;top:330px;width:430px;height:250px;padding:40px"><div class="h" style="font-size:110px"><span id="n1">0</span> %</div><div class="mut" style="font-size:36px">conformes</div></div>
+    <div class="abs card" id="k2" style="left:560px;top:330px;width:430px;height:250px;padding:40px"><div class="h" style="font-size:110px">J-<span id="n2">0</span></div><div class="mut" style="font-size:36px">avant l'audit</div></div>
+    <div class="abs card" id="rows" style="left:90px;top:630px;width:900px;height:700px;padding:10px 40px">${R.map((r,i)=>`<div style="position:relative;height:136px;border-bottom:${i<4?'3px solid #dfe5ea':'0'};padding-top:22px"><div style="font-size:30px" class="mut">Indicateur ${r[0]}</div><div style="font-size:38px;font-weight:650">${r[1]}</div><span class="pill info" id="a${i}" style="position:absolute;right:0;top:38px">À vérifier</span><span class="pill ${r[3]}" id="b${i}" style="position:absolute;right:0;top:38px">${r[2]}</span></div>`).join('')}</div>`;
+    return u=>{entre($('k1'),u,0);entre($('k2'),u,.2);entre($('rows'),u,.5);$('n1').textContent=Math.round(82*cl((u-.6)/1.5));$('n2').textContent=Math.round(64*cl((u-.8)/1.5));
+      R.forEach((r,i)=>{const q=sp(u-(2.2+i*1),20);$('a'+i).style.opacity=1-q;pos($('b'+i),q,0,.8+.2*q)})}}},
+2:{chip:"Agents par domaine",hook:"Un centre de formation,<br>dix métiers.",end:"Dix agents IA, un par domaine.",
+  build(){const A=["Qualité","Administratif","Pédagogie","Financement","Comptabilité","Veille","Handicap","Formateurs","SEO / GEO","Métier"];
+    D.innerHTML=A.map((a,i)=>`<div class="abs card" id="g${i}" style="left:${90+(i%2)*470}px;top:${330+Math.floor(i/2)*204}px;width:430px;height:176px;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:700;${i==9?'background:#0f766e;color:#fff;border-color:#0f766e':''}">${a}</div>`).join('');
+    return u=>A.forEach((a,i)=>{const q=sp(u-(.2+i*.75),18);pos($('g'+i),q,(1-q)*60,.85+.15*q)})}},
+3:{chip:"Veille",hook:"Votre veille<br>est-elle une preuve&nbsp;?",end:"La décision tracée fait la preuve.<br><span class='mut' style='font-size:44px'>Indicateurs 23, 24 et 25</span>",
+  build(){const C=["Source officielle","Impact pour le centre","Décision","Preuve en audit"];
+    D.innerHTML=C.map((c,i)=>`<div class="abs card" id="c${i}" style="left:190px;top:${330+i*260}px;width:700px;height:180px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:700;${i==3?'background:#e2f4f1;border-color:#0f766e;color:#0f766e':''}">${c}</div>`+(i<3?`<div class="abs" id="f${i}" style="left:532px;top:${510+i*260}px;width:16px;height:80px;background:#0f766e;border-radius:8px;transform-origin:top"></div>`:'')).join('');
+    return u=>C.forEach((c,i)=>{const q=sp(u-(.3+i*2),16);pos($('c'+i),q,(1-q)*60);if(i<3){$('f'+i).style.opacity=sp(u-(1.2+i*2));$('f'+i).style.transform=`scaleY(${sp(u-(1.2+i*2),12)})`}})}},
+4:{chip:"Contrôle croisé",hook:"Convention, facture,<br>émargement&nbsp;:<br>les mêmes chiffres&nbsp;?",end:"Trouvez l'écart avant l'auditeur.",
+  build(){const P=[["Convention","14 h","ok"],["Facture","14 h","ok"],["Émargements","12 h","bad"]];
+    D.innerHTML=P.map((p,i)=>`<div class="abs card" id="p${i}" style="left:90px;top:${330+i*250}px;width:900px;height:210px;padding:0 50px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:54px;font-weight:700">${p[0]}</span><span class="h" id="h${i}" style="font-size:96px">${p[1]}</span></div>`).join('')+
+    `<div class="abs c" id="ecart" style="top:1110px"><span class="pill bad" style="font-size:60px;padding:22px 60px">Écart : 2 heures</span></div><div class="abs c mut" id="risk" style="top:1260px;font-size:42px">Risque : auditeur, financeur, contrôle</div>`;
+    return u=>{P.forEach((p,i)=>entre($('p'+i),u,.3+i*1.2));const q=sp(u-4.6,18);$('p2').style.borderColor=q>.5?'#b42318':'#dfe5ea';$('h2').style.color=q>.5?'#b42318':'#1b2530';pos($('h2'),1,0,1+.12*q*(1-sp(u-5.2,10)));
+      const e=sp(u-5.4,18);pos($('ecart'),e,0,.8+.2*e);entre($('risk'),u,6.6,30)}}},
+5:{chip:"SEO / GEO",hook:"Vos formations<br>sont-elles trouvées&nbsp;?",end:"Une page pour Google, les IA<br>et l'audit.",
+  build(){const Q="formation ia cpf nice",L=["Objectifs évaluables","Durée, dates, tarif","Financements possibles","Accessibilité handicap","Résultats + méthode de calcul"];
+    D.innerHTML=`<div class="abs card" id="bar" style="left:90px;top:330px;width:900px;height:130px;border-radius:70px;padding:0 54px;display:flex;align-items:center;font-size:50px"><span id="q"></span><span id="cur" style="width:4px;height:60px;background:#0f766e;margin-left:6px"></span></div>
+    <div class="abs card" id="page" style="left:90px;top:510px;width:900px;height:860px;padding:44px 54px"><div class="mut" style="font-size:32px">Page formation</div>${L.map((l,i)=>`<div id="l${i}" style="display:flex;align-items:center;gap:26px;height:124px;font-size:44px;font-weight:650"><span id="t${i}" style="flex:none;width:64px;height:64px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px">✓</span>${l}</div>`).join('')}
+    <div id="tags" style="margin-top:20px"><span class="pill ok" style="font-size:30px">Google</span> <span class="pill info" style="font-size:30px">Assistants IA</span> <span class="pill warn" style="font-size:30px">Indicateurs 1 à 3</span></div></div>`;
+    return u=>{entre($('bar'),u,0);$('q').textContent=Q.slice(0,Math.round(Q.length*cl((u-.4)/1.6)));$('cur').style.opacity=u<2.2?1:0;entre($('page'),u,2.2);
+      L.forEach((l,i)=>{const q=sp(u-(3+i*.9),18);pos($('l'+i),.25+.75*q);pos($('t'+i),q,0,.4+.6*q)});entre($('tags'),u,7.8,30)}}},
+6:{chip:"Documents assistés par l'IA",hook:"Conventions, questionnaires&nbsp;:<br>rédigés avec l'IA.",end:"L'IA rédige. Rien n'est inventé.",
+  build(){const Q="ACME, 2 stagiaires, 14 h, 12-13 janvier",L=[["Objet et bénéficiaires","ok","✓"],["Durée : 14 heures","ok","✓"],["Dates : 12 et 13 janvier","ok","✓"],["Accord du financeur","warn","À compléter"],["Signatures","info","Jamais préremplies"]];
+    D.innerHTML=`<div class="abs card" id="bar" style="left:90px;top:330px;width:900px;height:130px;padding:0 44px;display:flex;align-items:center;font-size:42px"><span id="q"></span><span id="cur" style="width:4px;height:54px;background:#0f766e;margin-left:6px"></span></div>
+    <div class="abs card" id="page" style="left:90px;top:510px;width:900px;height:720px;padding:44px 50px"><div style="font-size:46px;font-weight:800">Convention de formation</div>${L.map((l,i)=>`<div id="l${i}" style="display:flex;align-items:center;justify-content:space-between;height:112px;font-size:40px;font-weight:600;border-top:3px solid #dfe5ea;margin-top:${i?0:20}px">${l[0]}<span class="pill ${l[1]}" id="t${i}" style="font-size:30px">${l[2]}</span></div>`).join('')}</div>
+    <div class="abs c" id="tags" style="top:1270px"><span class="pill ok" style="font-size:32px">Convention</span> <span class="pill ok" style="font-size:32px">Questionnaires</span> <span class="pill ok" style="font-size:32px">Programme</span></div>`;
+    return u=>{entre($('bar'),u,0);$('q').textContent=Q.slice(0,Math.round(Q.length*cl((u-.4)/2)));$('cur').style.opacity=u<2.6?1:0;entre($('page'),u,2.6);
+      L.forEach((l,i)=>{const q=sp(u-(3.4+i*.9),18);pos($('l'+i),.25+.75*q);pos($('t'+i),q,0,.6+.4*q)});entre($('tags'),u,8.2,30)}}}
+};
+const X=VIDEOS[V];$('chip').textContent=X.chip;$('hook').innerHTML=X.hook;$('end').innerHTML=X.end;const upd=X.build();
+function seek(t){
+  entre($('chip'),t,.1,-30);
+  const h=sp(t-.15,12),ho=sp(t-2.6,22);pos($('hook'),h*(1-ho),(1-h)*80-ho*120,1-.1*ho);
+  const out=sp(t-(DURATION-.01),30);D.style.opacity=sp(t-2.8,20);D.style.visibility=t<2.7?'hidden':'visible';
+  upd(t-3);
+  entre($('end'),t,12.2);entre($('brand'),t,13);
+}
+window.seek=seek;
+if(!new URLSearchParams(location.search).has('render')){const t0=performance.now();(function f(){seek(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(f)})()}else seek(0);
+</script></body></html>

@@ -32,6 +32,8 @@ Dans les trois cas, activez la recherche web : l'assistant en a besoin pour vér
 - « Configure mon centre. »
 - « Fais un audit blanc. » puis déposez vos pièces.
 - « Contrôle ce dossier de formation. »
+- « Rédige la convention pour [client], [formation], [dates], [prix]. »
+- « Prépare le questionnaire de positionnement de ma formation [nom]. »
 - « Fais ma veille du mois. »
 - « Écris la page de ma formation [nom] pour Google et pour les IA. »
 - « Rapproche mes factures et mes conventions. »
@@ -47,7 +49,7 @@ Il faut Node.js (version 18 ou plus) sur l'ordinateur.
 2. Copiez `centre.example.json` sous le nom `centre.json` et remplissez-le (ou remplissez « Mon centre » dans le tableau de bord).
 3. Dans un terminal, depuis le dossier `api` : `node agents.mjs serve`, puis ouvrez `http://localhost:8787`.
 
-L'onglet « Agents » permet alors d'interroger chaque agent, et l'onglet « Veille » de lancer la veille automatique. Pour changer de fournisseur, modifiez `LLM_PROVIDER` dans `.env`.
+L'onglet « Documents » rédige alors conventions, programmes et questionnaires à partir de vos informations (sans l'API, il prépare le modèle avec la fiche de votre centre). L'onglet « Agents » permet d'interroger chaque agent, et l'onglet « Veille » de lancer la veille automatique. Pour changer de fournisseur, modifiez `LLM_PROVIDER` dans `.env`.
 
 La veille automatique lit les pages listées dans `api/sources-veille.json`. Remplacez les adresses d'accueil par les pages d'actualités de vos propres sources (votre OPCO, votre branche). Chaque entrée arrive « à valider » : c'est votre décision, notée dans le tableau de bord, qui fait la preuve en audit.
 

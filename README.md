@@ -12,6 +12,17 @@ Utilisable dans Claude, ChatGPT, Grok, ou par API (DeepSeek, OpenAI, xAI).</p>
 
 *Cliquez sur l'image pour ouvrir la vidéo (`docs/pilote-of-video-explicative.mp4`).*
 
+### Une vidéo par fonction (format vertical)
+
+| Fonction | Vidéo |
+|---|---|
+| Tableau de bord | [docs/videos/pilote-of-1-tableau-de-bord.mp4](docs/videos/pilote-of-1-tableau-de-bord.mp4) |
+| Agents par domaine | [docs/videos/pilote-of-2-agents.mp4](docs/videos/pilote-of-2-agents.mp4) |
+| Veille | [docs/videos/pilote-of-3-veille.mp4](docs/videos/pilote-of-3-veille.mp4) |
+| Contrôle croisé | [docs/videos/pilote-of-4-controle-croise.mp4](docs/videos/pilote-of-4-controle-croise.mp4) |
+| SEO / GEO | [docs/videos/pilote-of-5-seo-geo.mp4](docs/videos/pilote-of-5-seo-geo.mp4) |
+| Documents assistés par l'IA | [docs/videos/pilote-of-6-documents-ia.mp4](docs/videos/pilote-of-6-documents-ia.mp4) |
+
 ## Pourquoi
 
 Depuis le 1er novembre 2026, le référentiel Qualiopi compte **33 indicateurs** (décret n° 2026-728 du 1er août 2026). Et un centre de formation est regardé par trois personnes à la fois :
@@ -35,6 +46,12 @@ Un seul fichier, sans installation, sans compte. Vous décrivez votre centre : l
 ![Suivi des indicateurs](docs/tableau-de-bord-indicateurs.png)
 
 *Captures réalisées avec des données fictives.*
+
+### Des documents rédigés avec l'IA
+
+![Rédaction de documents](docs/tableau-de-bord-documents.png)
+
+Convention, contrat, programme, devis, convocation, questionnaires d'analyse du besoin, de positionnement et de satisfaction, certificat de réalisation : 33 modèles. Vous écrivez ce que vous savez (client, dates, durée, prix), l'IA remplit le modèle. Ce qui n'est pas fourni reste marqué « à compléter ». Rien n'est signé, daté ni inventé à votre place.
 
 ### Dix agents, un par domaine
 
@@ -85,6 +102,7 @@ cp .env.example .env            # collez votre clé dans ce fichier
 cp centre.example.json centre.json
 node agents.mjs list            # les agents disponibles
 node agents.mjs ask qualite "Que montrer pour l'indicateur 2 ?"
+node agents.mjs doc convention-formation "Client X, 2 stagiaires, 14 h, 12-13/01/2027"
 node agents.mjs veille          # veille sur vos sources
 node agents.mjs serve           # tableau de bord + agents sur http://localhost:8787
 ```
