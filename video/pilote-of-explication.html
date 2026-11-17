@@ -34,7 +34,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#f5f7f8;font-fam
 
 <!-- 3 : Pilote OF -->
 <div class="sc" id="s3">
-  <svg class="abs" id="logo" style="left:810px;top:230px;width:300px;height:300px" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0f766e"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><g id="aig"><path d="M60 22 L74 60 L60 98 L46 60 Z" fill="#fff"/><path d="M60 22 L74 60 L46 60 Z" fill="#fbbf24"/></g><circle cx="60" cy="60" r="6" fill="#0f766e"/></svg>
+  <svg class="abs" id="logo" style="left:810px;top:230px;width:300px;height:300px" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0f2f3d"/><path d="M60 20 L92 32 V58 C92 79 78 93 60 101 C42 93 28 79 28 58 V32 Z" fill="#10b981"/><path id="aig" d="M45 60 L56 71 L77 48" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div class="abs c h" id="s3t" style="top:590px;font-size:130px">Pilote OF</div>
   <div class="abs c mut" id="s3s" style="top:770px;font-size:50px">Le pilote de conformité de votre centre de formation</div>
 </div>
@@ -107,7 +107,7 @@ function seek(t){
   // 2
   let u=t-5;entre($('s2t'),u,.2,-40);['r1','r2','r3'].forEach((r,i)=>{const e=sp(u-(1+i*.5)),f=sp(t-10.6-i*.08,20);pos($(r),e*(1-f),(1-e)*120,1-.5*f,(1-i)*560*f)});entre($('s2c'),u,3.4);
   // 3
-  u=t-11.5;const lp=sp(u-.1,10);pos($('logo'),lp,0,.4+.6*lp);$('aig').setAttribute('transform',`rotate(${(1-sp(u-.3,6))*-140} 60 60)`);entre($('s3t'),u,.8);entre($('s3s'),u,1.5);
+  u=t-11.5;const lp=sp(u-.1,10);pos($('logo'),lp,0,.4+.6*lp);$('aig').setAttribute('stroke-dasharray','60');$('aig').setAttribute('stroke-dashoffset',String(60*(1-sp(u-.5,8))));entre($('s3t'),u,.8);entre($('s3s'),u,1.5);
   // 4
   u=t-16.5;document.querySelectorAll('#s4 .k').forEach((k,i)=>entre(k,u,.4+i*.15,40));
   const cnt=(v,t0)=>Math.round(v*cl((u-t0)/1.2));$('k1').textContent=cnt(82,1.2);$('k2').textContent=cnt(2,1.4);$('k3').textContent=cnt(3,1.6);$('k4').textContent=cnt(66,1.8);
