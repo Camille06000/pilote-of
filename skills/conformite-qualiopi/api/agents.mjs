@@ -33,6 +33,8 @@ const FOURNISSEURS = {
   deepseek: { url: 'https://api.deepseek.com', cle: 'DEEPSEEK_API_KEY', modele: 'deepseek-flash' },
   openai: { url: 'https://api.openai.com/v1', cle: 'OPENAI_API_KEY', modele: null },
   xai: { url: 'https://api.x.ai/v1', cle: 'XAI_API_KEY', modele: null },
+  mistral: { url: 'https://api.mistral.ai/v1', cle: 'MISTRAL_API_KEY', modele: null },
+  openrouter: { url: 'https://openrouter.ai/api/v1', cle: 'OPENROUTER_API_KEY', modele: null },
   autre: { url: null, cle: 'LLM_API_KEY', modele: null },
 };
 

@@ -1,6 +1,7 @@
 {
   "name": "pilote-of",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "license": "MIT",
   "description": "Pilote de conformité pour centres de formation français : Qualiopi (33 indicateurs), dossiers, CPF/OPCO, veille, SEO/GEO, tableau de bord et agents par domaine, jumelé aux skills comptables Paperasse (expert-comptable, contrôleur fiscal, commissaire aux comptes).",
   "author": { "name": "Webiaprod AI" },
   "keywords": ["qualiopi", "organisme-de-formation", "conformite", "cpf", "opco", "bpf", "comptabilite", "veille", "seo", "geo"]

@@ -25,6 +25,7 @@ Les points de `rnq-2026-revision.md` viennent de sources secondaires : avant d'�
 | Veille | `agents/06-veille.md` + `knowledge/veille-methode.md`. Une veille métiers par domaine déclaré (`agents/10-metier.md`). |
 | Handicap | `agents/07-handicap.md`. |
 | Formateurs, sous-traitance | `agents/08-intervenants.md`. |
+| Monter un programme aligné sur une certification reconnue (RNCP, RS) | `agents/11-programmes.md` : fiche officielle France compétences, vérification de l'habilitation, blocs de compétences → modules. |
 | Référencement, pages formation, IA | `agents/09-seo-geo.md` + `knowledge/seo-geo-of.md`. |
 | « Où en est-on », tableau de bord | Section suivante. |
 | Brancher une API, DeepSeek, agents automatiques | Section « API ». |
@@ -38,7 +39,7 @@ Sur demande d'audit complet, ou dès que des pièces comptables et des dossiers 
 |---|---|---|---|---|
 
 ## Tableau de bord
-`dashboard/index.html` est un fichier unique, sans installation : fiche du centre, 33 indicateurs avec statut et preuve, plan d'action, journal de veille, rédaction de documents à partir des 33 modèles (avec l'IA quand l'API est branchée), échéances, synthèse des urgences. Les indicateurs hors périmètre passent seuls en N.A.
+`dashboard/index.html` est un fichier unique, sans installation : identité du centre (logo, couleur, coordonnées reprises sur les documents imprimés), catalogue de formations, sessions et stagiaires (documents du dossier pré-remplis, heures-stagiaires), sources de veille préchargées, branchement d'une clé API (Mistral, DeepSeek, OpenAI, xAI, OpenRouter ou compatible) pour les agents et la rédaction, fiche du centre, 33 indicateurs avec statut et preuve, plan d'action, journal de veille, rédaction de documents à partir des 33 modèles (avec l'IA quand l'API est branchée), échéances, synthèse des urgences. Les indicateurs hors périmètre passent seuls en N.A.
 
 - L'utilisateur veut le tableau de bord : lui remettre une copie du fichier. S'il a déjà fourni des données, pré-remplir : dans la copie, remplacer `/*DONNEES_INITIALES*/null` par l'objet JSON (même structure que l'export : `centre`, `ind`, `actions`, `veille`). N'y mettre que des statuts établis sur pièces ; le reste reste « À vérifier ».
 - L'utilisateur fournit un export du tableau de bord (`tableau-de-bord-qualiopi-AAAA-MM-JJ.json`) : le lire, donner la synthèse (urgences, échéances à 90 jours, manquants, veille sans décision, actions en retard), puis une seule prochaine action.

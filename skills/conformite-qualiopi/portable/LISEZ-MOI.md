@@ -2,6 +2,9 @@
 
 Le même outil fonctionne partout. Choisissez votre assistant et suivez les trois étapes.
 
+## Le plus rapide
+Ouvrez `INSTALLER-AVEC-UNE-IA.md`, copiez le texte du cadre et collez-le dans votre assistant (Le Chat de Mistral, ChatGPT, Claude, Grok…). Il s'installe tout seul.
+
 ## Ce que contient le paquet
 | Élément | À quoi il sert |
 |---|---|
@@ -43,7 +46,11 @@ Dans les trois cas, activez la recherche web : l'assistant en a besoin pour vér
 Ouvrez `dashboard/index.html`. Remplissez « Mon centre » : les indicateurs qui ne vous concernent pas passent seuls en « N.A. ». Notez pour chaque indicateur la preuve que vous avez réellement. Le bouton « Exporter » crée un fichier de sauvegarde que vous pouvez donner à votre assistant.
 Vos données restent dans votre navigateur. Rien n'est envoyé nulle part.
 
-## Les agents avec DeepSeek (facultatif)
+## Brancher une clé API (le plus simple)
+Dans le tableau de bord, onglet « Mon centre », carte « Intelligence artificielle » : choisissez le fournisseur, collez la clé, indiquez le nom du modèle, cliquez « Tester la connexion ». Aucune installation. La clé reste dans votre navigateur.
+Si votre navigateur bloque l'appel direct, ou pour la veille automatique, utilisez le serveur local ci-dessous.
+
+## Le serveur local (veille automatique)
 Il faut Node.js (version 18 ou plus) sur l'ordinateur.
 1. Dans le dossier `api`, copiez `.env.example` sous le nom `.env` et collez-y votre clé DeepSeek.
 2. Copiez `centre.example.json` sous le nom `centre.json` et remplissez-le (ou remplissez « Mon centre » dans le tableau de bord).

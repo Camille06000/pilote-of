@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Pilo, la mascotte de Pilote OF">
+  <!-- ombre -->
+  <ellipse cx="120" cy="266" rx="62" ry="8" fill="#0f2f3d" opacity=".12"/>
+  <!-- écharpe -->
+  <path d="M150 150 q46 6 62 34 q-22 -6 -40 4 q-6 -22 -22 -38z" fill="#fbbf24"/>
+  <!-- pieds -->
+  <rect x="84" y="238" width="28" height="22" rx="10" fill="#0f2f3d"/>
+  <rect x="128" y="238" width="28" height="22" rx="10" fill="#0f2f3d"/>
+  <!-- bras gauche -->
+  <rect x="52" y="168" width="22" height="50" rx="11" fill="#0f766e"/>
+  <!-- bras droit qui salue -->
+  <circle cx="63" cy="222" r="13" fill="#10b981"/>
+  <!-- corps -->
+  <rect x="68" y="150" width="104" height="96" rx="30" fill="#10b981"/>
+  <path d="M120 170 L148 180 V202 C148 219 136 229 120 236 C104 229 92 219 92 202 V180 Z" fill="#0f2f3d"/>
+  <path d="M106 203 L116 213 L135 192" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 150 h76 v10 q-38 14 -76 0z" fill="#fbbf24"/>
+  <!-- tête -->
+  <rect x="42" y="44" width="156" height="112" rx="44" fill="#f8fafc" stroke="#0f2f3d" stroke-width="6"/>
+  <rect x="60" y="78" width="120" height="60" rx="26" fill="#0f2f3d"/>
+  <circle cx="94" cy="106" r="11" fill="#34d399"/><circle cx="146" cy="106" r="11" fill="#34d399"/>
+  <circle cx="98" cy="102" r="4" fill="#ffffff"/><circle cx="150" cy="102" r="4" fill="#ffffff"/>
+  <path d="M106 122 q14 10 28 0" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
+  <!-- casque d'aviateur et lunettes -->
+  <path d="M44 84 C44 40 82 20 120 20 C158 20 196 40 196 84 C170 62 70 62 44 84Z" fill="#0f2f3d"/>
+  <rect x="70" y="36" width="100" height="16" rx="8" fill="#5d6b7a"/>
+  <circle cx="96" cy="44" r="17" fill="#fbbf24" stroke="#0f2f3d" stroke-width="6"/>
+  <circle cx="144" cy="44" r="17" fill="#fbbf24" stroke="#0f2f3d" stroke-width="6"/>
+  <path d="M88 38 q6 -6 14 -2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M136 38 q6 -6 14 -2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <!-- oreillettes -->
+  <rect x="30" y="88" width="16" height="34" rx="8" fill="#10b981"/><rect x="194" y="88" width="16" height="34" rx="8" fill="#10b981"/>
+  <!-- bras droit qui salue -->
+  <g transform="rotate(28 170 190)"><rect x="160" y="132" width="22" height="62" rx="11" fill="#0f766e"/><circle cx="171" cy="128" r="15" fill="#10b981"/></g>
+</svg>

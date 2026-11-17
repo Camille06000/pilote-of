@@ -1,11 +1,60 @@
 {
-  "_note": "Pages suivies par « node agents.mjs veille ». Remplacez les adresses d'accueil par les pages d'actualités précises de vos sources (votre OPCO, votre branche). type = indicateur Qualiopi concerné : 23 réglementaire, 24 métiers, 25 pédagogique, 26 handicap. Les sources métiers se déclarent par domaine dans centre.json.",
+  "_note": "Pages suivies par « node agents.mjs veille ». Liens généraux préchargés : remplacez-les au besoin par les pages d'actualités précises de vos sources. type = indicateur Qualiopi concerné : 23 réglementaire, 24 métiers, 25 pédagogique, 26 handicap. Ajoutez l'OPCO de vos clients (liste dans l'onglet Veille du tableau de bord) et les sources métiers par domaine dans centre.json.",
   "sources": [
-    { "type": 23, "nom": "Ministère du Travail", "url": "https://travail-emploi.gouv.fr/" },
-    { "type": 23, "nom": "France compétences", "url": "https://www.francecompetences.fr/" },
-    { "type": 23, "nom": "Mon Compte Formation — espace organismes", "url": "https://www.of.moncompteformation.gouv.fr/" },
-    { "type": 23, "nom": "CNIL", "url": "https://www.cnil.fr/fr" },
-    { "type": 25, "nom": "Centre Inffo", "url": "https://www.centre-inffo.fr/" },
-    { "type": 26, "nom": "Agefiph", "url": "https://www.agefiph.fr/" }
+    {
+      "type": 23,
+      "nom": "Ministère du Travail",
+      "url": "https://travail-emploi.gouv.fr/"
+    },
+    {
+      "type": 23,
+      "nom": "France compétences",
+      "url": "https://www.francecompetences.fr/"
+    },
+    {
+      "type": 23,
+      "nom": "Mon Compte Formation — espace organismes",
+      "url": "https://www.of.moncompteformation.gouv.fr/"
+    },
+    {
+      "type": 23,
+      "nom": "CNIL",
+      "url": "https://www.cnil.fr/fr"
+    },
+    {
+      "type": 23,
+      "nom": "Centre Inffo",
+      "url": "https://www.centre-inffo.fr/"
+    },
+    {
+      "type": 24,
+      "nom": "France Travail",
+      "url": "https://www.francetravail.fr/"
+    },
+    {
+      "type": 24,
+      "nom": "Réseau des Carif-Oref",
+      "url": "https://reseau.intercariforef.org/"
+    },
+    {
+      "type": 24,
+      "nom": "Dares",
+      "url": "https://dares.travail-emploi.gouv.fr/"
+    },
+    {
+      "type": 25,
+      "nom": "FFFOD — formation à distance",
+      "url": "https://www.fffod.org/"
+    },
+    {
+      "type": 26,
+      "nom": "Agefiph",
+      "url": "https://www.agefiph.fr/"
+    },
+    {
+      "type": 26,
+      "nom": "FIPHFP",
+      "url": "https://www.fiphfp.fr/"
+    }
   ]
 }

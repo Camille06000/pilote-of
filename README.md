@@ -1,125 +1,137 @@
-<p align="center"><img src="docs/logo-horizontal.svg" alt="Pilote OF" width="420"></p>
+<p align="center"><img src="docs/logo-horizontal.svg" alt="Pilote OF" width="400"></p>
 
-<p align="center"><b>Le pilote de conformité des centres de formation français.</b><br>
-Qualiopi à 33 indicateurs · dossiers · CPF / OPCO · comptabilité et BPF · veille · SEO / GEO<br>
-Utilisable dans Claude, ChatGPT, Grok, ou par API (DeepSeek, OpenAI, xAI).</p>
+<h3 align="center">La formation gérée gratuitement.</h3>
+
+<p align="center">
+Le logiciel libre des organismes de formation français.<br>
+Qualiopi à 33 indicateurs · formations et sessions · documents · CPF / OPCO · BPF · veille · agents IA<br>
+<b>Gratuit. Licence MIT. Vos données restent chez vous.</b>
+</p>
+
+<p align="center"><img src="docs/mascotte-pilo.svg" alt="Pilo, la mascotte de Pilote OF" width="150"></p>
 
 ---
+
+## Trois façons de démarrer, en moins de cinq minutes
+
+| Vous voulez… | Faites ceci |
+|---|---|
+| **Essayer tout de suite** | Ouvrez [`skills/conformite-qualiopi/dashboard/index.html`](skills/conformite-qualiopi/dashboard/index.html) dans votre navigateur. Aucun compte, aucune installation. |
+| **L'installer dans votre IA** | Copiez le texte de [`INSTALLER-AVEC-UNE-IA.md`](INSTALLER-AVEC-UNE-IA.md) dans Le Chat (Mistral), ChatGPT, Claude, Grok ou une autre IA. Elle s'installe toute seule. |
+| **Tout automatiser** | Dans le tableau de bord, onglet « Mon centre », collez une clé API (Mistral, DeepSeek, OpenAI, Grok, OpenRouter…). Les agents travaillent dans la page. |
 
 ## En 48 secondes
 
 [![Voir la vidéo explicative](docs/video-apercu.jpg)](docs/pilote-of-video-explicative.mp4)
 
-*Cliquez sur l'image pour ouvrir la vidéo (`docs/pilote-of-video-explicative.mp4`).*
+Une vidéo par fonction, au format vertical : [tableau de bord](docs/videos/pilote-of-1-tableau-de-bord.mp4) · [agents](docs/videos/pilote-of-2-agents.mp4) · [veille](docs/videos/pilote-of-3-veille.mp4) · [contrôle croisé](docs/videos/pilote-of-4-controle-croise.mp4) · [SEO / GEO](docs/videos/pilote-of-5-seo-geo.mp4) · [documents](docs/videos/pilote-of-6-documents-ia.mp4)
 
-### Une vidéo par fonction (format vertical)
+## Pourquoi Pilote OF
 
-| Fonction | Vidéo |
-|---|---|
-| Tableau de bord | [docs/videos/pilote-of-1-tableau-de-bord.mp4](docs/videos/pilote-of-1-tableau-de-bord.mp4) |
-| Agents par domaine | [docs/videos/pilote-of-2-agents.mp4](docs/videos/pilote-of-2-agents.mp4) |
-| Veille | [docs/videos/pilote-of-3-veille.mp4](docs/videos/pilote-of-3-veille.mp4) |
-| Contrôle croisé | [docs/videos/pilote-of-4-controle-croise.mp4](docs/videos/pilote-of-4-controle-croise.mp4) |
-| SEO / GEO | [docs/videos/pilote-of-5-seo-geo.mp4](docs/videos/pilote-of-5-seo-geo.mp4) |
-| Documents assistés par l'IA | [docs/videos/pilote-of-6-documents-ia.mp4](docs/videos/pilote-of-6-documents-ia.mp4) |
+Depuis le 1er novembre 2026, le référentiel Qualiopi compte **33 indicateurs** (décret n° 2026-728 du 1er août 2026). Un centre de formation est regardé par trois personnes à la fois : l'auditeur (vos preuves), le financeur (vos heures et vos factures), le contrôleur (vos comptes). Un écart entre les trois, et c'est une non-conformité.
 
-## Pourquoi
-
-Depuis le 1er novembre 2026, le référentiel Qualiopi compte **33 indicateurs** (décret n° 2026-728 du 1er août 2026). Et un centre de formation est regardé par trois personnes à la fois :
-
-| Qui | Ce qu'il regarde |
-|---|---|
-| L'auditeur Qualiopi | vos preuves, indicateur par indicateur |
-| Le financeur (OPCO, CPF) | vos heures, vos accords, vos factures |
-| Le contrôleur (DREETS, impôts) | vos comptes, votre TVA, votre BPF |
-
-Un écart entre les trois, et c'est une non-conformité. Pilote OF rapproche les trois.
+Les logiciels du marché sont payants, par abonnement, et vos données sont chez eux. Pilote OF est gratuit, ouvert, et tient dans un fichier que vous gardez.
 
 ## Ce que vous obtenez
 
-### Un tableau de bord qui s'ouvre d'un double-clic
+### Votre centre, à vos couleurs
 
-![Synthèse du tableau de bord](docs/tableau-de-bord-synthese.png)
+![Synthèse](docs/tableau-de-bord-synthese.png)
 
-Un seul fichier, sans installation, sans compte. Vous décrivez votre centre : les indicateurs qui ne vous concernent pas passent seuls en « non applicable ». Pour chaque indicateur : un statut, la preuve que vous avez réellement, ce qui manque. Vos données restent dans votre navigateur.
+Votre logo, votre couleur, vos coordonnées : ils s'affichent dans le tableau de bord et en tête de chaque document imprimé. Pilo, la mascotte, vous dit chaque jour par où commencer.
 
-![Suivi des indicateurs](docs/tableau-de-bord-indicateurs.png)
+### Formations, sessions, stagiaires
 
-*Captures réalisées avec des données fictives.*
+![Sessions](docs/tableau-de-bord-sessions.png)
 
-### Des documents rédigés avec l'IA
+Vous saisissez une formation une fois. Pour chaque session, les documents du dossier se préparent d'un clic avec les bonnes données : convention, convocation, feuille d'émargement, questionnaires de positionnement et de satisfaction, certificat de réalisation. Le total des heures-stagiaires se calcule seul, pour votre BPF.
 
-![Rédaction de documents](docs/tableau-de-bord-documents.png)
+### Les 33 indicateurs Qualiopi
 
-Convention, contrat, programme, devis, convocation, questionnaires d'analyse du besoin, de positionnement et de satisfaction, certificat de réalisation : 33 modèles. Vous écrivez ce que vous savez (client, dates, durée, prix), l'IA remplit le modèle. Ce qui n'est pas fourni reste marqué « à compléter ». Rien n'est signé, daté ni inventé à votre place.
+![Indicateurs](docs/tableau-de-bord-indicateurs.png)
 
-### Dix agents, un par domaine
+Les indicateurs qui ne concernent pas votre centre passent seuls en « non applicable ». Pour chacun : un statut, la preuve que vous avez réellement, ce qui manque. Les indicateurs révisés en 2026 sont signalés.
+
+### 33 modèles de documents, remplis par l'IA
+
+![Documents](docs/tableau-de-bord-documents.png)
+
+Vous écrivez ce que vous savez, l'IA remplit le modèle. Ce qui n'est pas fourni reste marqué « à compléter ». Rien n'est signé, daté ni inventé à votre place. Bouton « Tout le dossier » : les six documents d'une session d'un seul coup.
+
+### Onze agents, un par domaine
 
 | Agent | Ce qu'il fait |
 |---|---|
 | Qualité | Audit blanc, preuves, non-conformités, plan d'action, simulation d'entretien |
-| Administratif | Contrôle et rédaction des pièces d'un dossier (34 modèles inclus) |
+| Administratif | Contrôle et rédaction des pièces d'un dossier |
 | Pédagogie | Objectifs, positionnement, évaluations, suivi à distance |
+| **Programmes reconnus** | Monte un programme aligné sur une certification RNCP ou RS, à partir de la fiche officielle |
 | Financement | CPF / EDOF, OPCO, FAF : recevabilité et service fait |
 | Comptabilité | TVA, factures, BPF, contrôles croisés formation ↔ comptes |
 | Veille | Réglementaire, métiers, pédagogique, handicap |
 | Handicap | Référent, accueil, adaptations, réseau |
 | Formateurs | Qualification des intervenants, sous-traitance |
-| SEO / GEO | Pages formation par intention de recherche, visibles sur Google et citées par les IA |
-| Métier | Un agent par domaine que vous enseignez, pour la veille des métiers |
+| SEO / GEO | Pages formation visibles sur Google et citées par les IA |
+| Métier | Un agent par domaine que vous enseignez |
 
-### Une veille qui sert de preuve
+### Une veille prête à l'emploi
 
-Source officielle → impact pour le centre → décision → trace. Le script de veille lit vos sources, repère ce qui a changé et propose un résumé « à valider ». C'est votre décision, notée dans le tableau de bord, qui fait la preuve en audit.
+Les sources officielles sont préchargées : Légifrance, ministère du Travail, France compétences, Mon Compte Formation, Mon Activité Formation, CNIL, Centre Inffo, France Travail, Carif-Oref, les onze OPCO, Agefiph, FIPHFP. Vous notez ce que vous retenez et ce que vous décidez : c'est cette décision qui fait la preuve en audit.
 
 ### Trois skills comptables
 
 `comptable`, `controleur-fiscal`, `commissaire-aux-comptes`, issus du projet [Paperasse](https://github.com/romainsimon/paperasse) de Romain Simon (licence MIT).
 
-## Installation
+## Brancher une clé API
 
-### Claude
-Depuis la racine du dépôt, créez le fichier d'installation :
+Onglet « Mon centre », carte « Intelligence artificielle » : choisissez le fournisseur, collez la clé, indiquez le modèle, testez. C'est tout.
 
-```bash
-zip -r ../pilote-of.plugin . -x ".git/*"
-```
+| Fournisseur | Remarque |
+|---|---|
+| Mistral | Entreprise française, hébergement européen |
+| DeepSeek | Très économique |
+| OpenAI, xAI (Grok) | |
+| OpenRouter | Une seule clé pour des dizaines de modèles |
+| Autre | Tout service au format « chat completions » |
 
-Déposez `pilote-of.plugin` dans Claude et acceptez l'installation. Dites ensuite : « configure mon centre ».
+La clé reste dans votre navigateur. Elle n'est pas exportée avec vos données.
 
-### ChatGPT ou Grok
-Suivez [`skills/conformite-qualiopi/portable/LISEZ-MOI.md`](skills/conformite-qualiopi/portable/LISEZ-MOI.md) : un texte de consignes à coller, trois fichiers à joindre.
-
-### Tableau de bord seul
-Ouvrez [`skills/conformite-qualiopi/dashboard/index.html`](skills/conformite-qualiopi/dashboard/index.html) dans votre navigateur.
-
-### Agents par API (DeepSeek, OpenAI, xAI)
-Node.js 18 ou plus, aucune dépendance.
+Si votre navigateur bloque l'appel direct, ou pour la **veille automatique**, lancez le serveur local (Node.js 18 ou plus, aucune dépendance) :
 
 ```bash
 cd skills/conformite-qualiopi/api
 cp .env.example .env            # collez votre clé dans ce fichier
-cp centre.example.json centre.json
-node agents.mjs list            # les agents disponibles
-node agents.mjs ask qualite "Que montrer pour l'indicateur 2 ?"
-node agents.mjs doc convention-formation "Client X, 2 stagiaires, 14 h, 12-13/01/2027"
-node agents.mjs veille          # veille sur vos sources
 node agents.mjs serve           # tableau de bord + agents sur http://localhost:8787
+node agents.mjs veille          # lit vos sources et résume ce qui a changé
+node agents.mjs doc convention-formation "Client X, 2 stagiaires, 14 h, 12-13/01/2027"
 ```
 
-## Premières phrases à essayer
+## Installer dans Claude
 
-- « Fais un audit blanc. »
-- « Contrôle ce dossier de formation. »
-- « Rapproche mes factures et mes conventions. »
-- « Fais ma veille du mois. »
-- « Écris la page de ma formation pour Google et pour les IA. »
-- « Où en est-on ? »
+Depuis la racine du dépôt :
+
+```bash
+zip -r ../pilote-of.plugin . -x ".git/*" -x "docs/*" -x "video/*"
+```
+
+Déposez `pilote-of.plugin` dans Claude et acceptez l'installation.
+
+## Ce que Pilote OF ne fait pas (encore)
+
+Pour être clair avec vous :
+
+- pas de plateforme e-learning ni d'espace en ligne pour les stagiaires ;
+- pas de signature électronique ni d'émargement numérique ;
+- pas de facturation ni d'export comptable intégrés (les skills comptables aident, ils ne facturent pas) ;
+- pas de travail à plusieurs sur le même fichier : un tableau de bord par poste, avec export et import ;
+- pas de dépôt automatique sur EDOF ou chez les OPCO.
+
+Ce sont les prochains chantiers. Le projet est ouvert : proposez, corrigez, améliorez.
 
 ## Les règles que l'outil s'impose
 
-1. **Rien d'inventé** : ni preuve, ni date, ni signature, ni numéro, ni accord de financement, ni article de loi.
-2. **Jamais d'antidatation.** L'outil refuse et propose la régularisation honnête, datée du jour.
+1. **Rien d'inventé** : ni preuve, ni date, ni signature, ni numéro, ni accord de financement, ni code RNCP.
+2. **Jamais d'antidatation.** L'outil refuse et propose la régularisation honnête.
 3. **Chaque règle a sa nature et sa source** : loi, Qualiopi, financeur ou bonne pratique.
 4. **Une pièce n'est « conforme » qu'après lecture de son contenu.**
 5. **Seul le certificateur lève une non-conformité.**
@@ -127,21 +139,22 @@ node agents.mjs serve           # tableau de bord + agents sur http://localhost:
 ## Limites
 
 - Les fiches sur le référentiel révisé de novembre 2026 viennent de sources secondaires. Elles sont marquées « à vérifier » : lisez le décret, l'arrêté et le guide de lecture en vigueur avant de conclure.
-- Pilote OF aide à préparer. Il ne remplace ni votre certificateur, ni votre expert-comptable, ni votre commissaire aux comptes, ni un conseil juridique, et ne garantit pas le résultat d'un audit.
+- Pilote OF aide à préparer. Il ne remplace ni votre certificateur, ni votre expert-comptable, ni un conseil juridique, et ne garantit pas le résultat d'un audit.
 - Qualiopi est une marque de l'État français. Ce projet n'est ni certifié Qualiopi, ni affilié au ministère du Travail ou à France compétences.
 
 ## Contenu du dépôt
 
 ```
-skills/conformite-qualiopi/   le pilote : agents, base de connaissances, modèles, tableau de bord, API
-skills/comptable/             Paperasse (MIT)
-skills/controleur-fiscal/     Paperasse (MIT)
-skills/commissaire-aux-comptes/  Paperasse (MIT)
-docs/                         logo, captures, vidéo
-video/                        source de la vidéo (HTML animé)
+INSTALLER-AVEC-UNE-IA.md       le texte à coller dans n'importe quelle IA
+skills/conformite-qualiopi/    agents, base de connaissances, modèles, tableau de bord, API
+skills/comptable/ …            trois skills comptables (Paperasse, MIT)
+docs/                          logo, mascotte, captures, vidéos
+video/                         sources des vidéos
 ```
 
-## Crédits
+## Licence et crédits
 
-- Base qualité, dossiers, financeurs et modèles : FormaPilot FR — Webiaprod AI.
-- Skills comptables : [Paperasse](https://github.com/romainsimon/paperasse), Romain Simon, licence MIT (`LICENCE-PAPERASSE-MIT.txt`), repris sans modification hors dossier d'évaluations.
+Licence **MIT** : utilisez, copiez, modifiez, redistribuez librement. Voir [`LICENSE`](LICENSE).
+
+- Conçu par Jérôme De Ceglie — Webiaprod AI.
+- Skills comptables : [Paperasse](https://github.com/romainsimon/paperasse), Romain Simon, licence MIT (`LICENCE-PAPERASSE-MIT.txt`).
